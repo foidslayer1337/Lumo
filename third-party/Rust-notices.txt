@@ -1,1492 +1,1497 @@
 ab_glyph 0.2.33 Apache-2.0
 https://github.com/alexheretic/ab-glyph
 Alex Butler <alexheretic@gmail.com>
-LICENSE [1] 
+LICENSE [1]
 
 ab_glyph_rasterizer 0.1.10 Apache-2.0
 https://github.com/alexheretic/ab-glyph
 Alex Butler <alexheretic@gmail.com>
-LICENSE [1] 
+LICENSE [1]
 
 adler2 2.0.1 0BSD OR MIT OR Apache-2.0
 https://github.com/oyvindln/adler2
 Jonas Schievink <jonasschievink@gmail.com>, oyvindln <oyvindln@users.noreply.github.com>
-LICENSE-0BSD [2], LICENSE-APACHE [3], LICENSE-MIT [4] 
+LICENSE-0BSD [2], LICENSE-APACHE [3], LICENSE-MIT [4]
 
 ahash 0.8.17 MIT OR Apache-2.0
 https://github.com/tkaitchuck/ahash
 Tom Kaitchuck <Tom.Kaitchuck@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [6] 
+LICENSE-APACHE [5], LICENSE-MIT [6]
 
 arboard 3.7.0 MIT OR Apache-2.0
 https://github.com/1Password/arboard
 
-LICENSE-APACHE.txt [1], LICENSE-MIT.txt [7] 
+LICENSE-APACHE.txt [1], LICENSE-MIT.txt [7]
 
 arrayvec 0.7.9 MIT OR Apache-2.0
 https://github.com/bluss/arrayvec
 bluss
-LICENSE-APACHE [5], LICENSE-MIT [8] 
+LICENSE-APACHE [5], LICENSE-MIT [8]
 
 as-raw-xcb-connection 1.0.1 MIT OR Apache-2.0
 https://github.com/psychon/as-raw-xcb-connection
 
-LICENSE-APACHE [9], LICENSE-MIT [10] 
+LICENSE-APACHE [9], LICENSE-MIT [10]
 
 ashpd 0.11.1 MIT
 https://github.com/bilelmoussaoui/ashpd
 Bilal Elmoussaoui <bil.elmoussaoui@gmail.com>
-LICENSE [11] 
+LICENSE [11]
 
 async-broadcast 0.7.2 MIT OR Apache-2.0
 https://github.com/smol-rs/async-broadcast
 Stjepan Glavina <stjepang@gmail.com>, Yoshua Wuyts <yoshuawuyts@gmail.com>, Zeeshan Ali Khan <zeeshanak@gnome.org>
-LICENSE-APACHE [12], LICENSE-MIT [13] 
+LICENSE-APACHE [12], LICENSE-MIT [13]
 
 async-channel 2.5.0 Apache-2.0 OR MIT
 https://github.com/smol-rs/async-channel
 Stjepan Glavina <stjepang@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 async-executor 1.14.1 Apache-2.0 OR MIT
 https://github.com/smol-rs/async-executor
 Stjepan Glavina <stjepang@gmail.com>, John Nunley <dev@notgull.net>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 async-fs 2.3.0 Apache-2.0 OR MIT
 https://github.com/smol-rs/async-fs
 Stjepan Glavina <stjepang@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 async-io 2.7.0 Apache-2.0 OR MIT
 https://github.com/smol-rs/async-io
 Stjepan Glavina <stjepang@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 async-lock 3.5.0 Apache-2.0 OR MIT
 https://github.com/smol-rs/async-lock
 Stjepan Glavina <stjepang@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 async-net 2.0.0 Apache-2.0 OR MIT
 https://github.com/smol-rs/async-net
 Stjepan Glavina <stjepang@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 async-process 2.6.0 Apache-2.0 OR MIT
 https://github.com/smol-rs/async-process
 Stjepan Glavina <stjepang@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 async-recursion 1.2.0 MIT OR Apache-2.0
 https://github.com/dcchut/async-recursion
 Robert Usher <266585+dcchut@users.noreply.github.com>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 async-signal 0.2.15 Apache-2.0 OR MIT
 https://github.com/smol-rs/async-signal
 John Nunley <dev@notgull.net>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 async-task 4.8.0 Apache-2.0 OR MIT
 https://github.com/smol-rs/async-task
 Stjepan Glavina <stjepang@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 async-trait 0.1.92 MIT OR Apache-2.0
 https://github.com/dtolnay/async-trait
 David Tolnay <dtolnay@gmail.com>
-LICENSE-APACHE [14], LICENSE-MIT [4] 
+LICENSE-APACHE [14], LICENSE-MIT [4]
 
 atomic-waker 1.1.2 Apache-2.0 OR MIT
 https://github.com/smol-rs/atomic-waker
 Stjepan Glavina <stjepang@gmail.com>, Contributors to futures-rs
-LICENSE-APACHE [5], LICENSE-MIT [4], LICENSE-THIRD-PARTY [15] 
+LICENSE-APACHE [5], LICENSE-MIT [4], LICENSE-THIRD-PARTY [15]
 
 autocfg 1.5.2 Apache-2.0 OR MIT
 https://github.com/cuviper/autocfg
 Josh Stone <cuviper@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [16] 
+LICENSE-APACHE [5], LICENSE-MIT [16]
 
 base64 0.22.1 MIT OR Apache-2.0
 https://github.com/marshallpierce/rust-base64
 Marshall Pierce <marshall@mpierce.org>
-LICENSE-APACHE [5], LICENSE-MIT [17] 
+LICENSE-APACHE [5], LICENSE-MIT [17]
 
 bit-set 0.8.0 Apache-2.0 OR MIT
 https://github.com/contain-rs/bit-set
 Alexis Beingessner <a.beingessner@gmail.com>
-LICENSE-APACHE [18], LICENSE-MIT [19] 
+LICENSE-APACHE [18], LICENSE-MIT [19]
 
 bit-vec 0.8.0 Apache-2.0 OR MIT
 https://github.com/contain-rs/bit-vec
 Alexis Beingessner <a.beingessner@gmail.com>
-LICENSE-APACHE [18], LICENSE-MIT [19] 
+LICENSE-APACHE [18], LICENSE-MIT [19]
 
 bitflags 1.3.2 MIT/Apache-2.0
 https://github.com/bitflags/bitflags
 The Rust Project Developers
-LICENSE-APACHE [5], LICENSE-MIT [20] 
+LICENSE-APACHE [5], LICENSE-MIT [20]
 
 bitflags 2.13.2 MIT OR Apache-2.0
 https://github.com/bitflags/bitflags
 The Rust Project Developers
-LICENSE-APACHE [5], LICENSE-MIT [20] 
+LICENSE-APACHE [5], LICENSE-MIT [20]
 
 block-buffer 0.10.4 MIT OR Apache-2.0
 https://github.com/RustCrypto/utils
 RustCrypto Developers
-LICENSE-APACHE [21], LICENSE-MIT [22] 
+LICENSE-APACHE [21], LICENSE-MIT [22]
 
 blocking 1.7.0 Apache-2.0 OR MIT
 https://github.com/smol-rs/blocking
 
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 bytemuck 1.25.2 Zlib OR Apache-2.0 OR MIT
 https://github.com/Lokathor/bytemuck
 Lokathor <zefria@gmail.com>
-LICENSE-APACHE [23], LICENSE-MIT [24], LICENSE-ZLIB [25] 
+LICENSE-APACHE [23], LICENSE-MIT [24], LICENSE-ZLIB [25]
 
 bytemuck_derive 1.12.1 Zlib OR Apache-2.0 OR MIT
 https://github.com/Lokathor/bytemuck
 Lokathor <zefria@gmail.com>
-LICENSE-APACHE [23], LICENSE-MIT [24], LICENSE-ZLIB [25] 
+LICENSE-APACHE [23], LICENSE-MIT [24], LICENSE-ZLIB [25]
 
 byteorder-lite 0.1.0 Unlicense OR MIT
 https://github.com/image-rs/byteorder-lite
 
-LICENSE-MIT [26] 
+LICENSE-MIT [26]
 
 calloop 0.13.0 MIT
 https://github.com/Smithay/calloop
 Elinor Berger <elinor@safaradeg.net>
-LICENSE.txt [27] 
+LICENSE.txt [27]
 
 calloop 0.14.5 MIT
 https://github.com/Smithay/calloop
 Elinor Berger <elinor@safaradeg.net>
-LICENSE.txt [27] 
+LICENSE.txt [27]
 
 calloop-wayland-source 0.3.0 MIT
 https://github.com/smithay/calloop-wayland-source
 Kirill Chibisov <contact@kchibisov.com>
-LICENSE.txt [28] 
+LICENSE.txt [28]
 
 calloop-wayland-source 0.4.2 MIT
 https://github.com/smithay/calloop-wayland-source
 Kirill Chibisov <contact@kchibisov.com>
-LICENSE.txt [28] 
+LICENSE.txt [28]
 
 cc 1.15.0 MIT OR Apache-2.0
 https://github.com/rust-lang/cc-rs
 
-LICENSE-APACHE [5], LICENSE-MIT [29] 
+LICENSE-APACHE [5], LICENSE-MIT [29]
 
 cfg-if 1.0.5 MIT OR Apache-2.0
 https://github.com/rust-lang/cfg-if
 Alex Crichton <alex@alexcrichton.com>
-LICENSE-APACHE [5], LICENSE-MIT [29] 
+LICENSE-APACHE [5], LICENSE-MIT [29]
 
 cfg_aliases 0.2.2 MIT
 https://github.com/katharostech/cfg_aliases
 Zicklag <zicklag@katharostech.com>
-LICENSE [30], NOTICES.md [31] 
+LICENSE [30], NOTICES.md [31]
 
 clipboard-win 5.5.0 BSL-1.0
 https://github.com/DoumanAsh/clipboard-win
 Douman <douman@gmx.se>
- 
+
 
 codespan-reporting 0.12.0 Apache-2.0
 https://github.com/brendanzab/codespan
 Brendan Zabarauskas <bjzaba@yahoo.com.au>
-LICENSE [9] 
+LICENSE [9]
 
 concurrent-queue 2.5.0 Apache-2.0 OR MIT
 https://github.com/smol-rs/concurrent-queue
 Stjepan Glavina <stjepang@gmail.com>, Taiki Endo <te316e89@gmail.com>, John Nunley <dev@notgull.net>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 cpufeatures 0.2.17 MIT OR Apache-2.0
 https://github.com/RustCrypto/utils
 RustCrypto Developers
-LICENSE-APACHE [21], LICENSE-MIT [32] 
+LICENSE-APACHE [21], LICENSE-MIT [32]
 
 crc32fast 1.5.6 MIT OR Apache-2.0
 https://github.com/srijs/rust-crc32fast
 Sam Rijs <srijs@airpost.net>, Alex Crichton <alex@alexcrichton.com>
-LICENSE-APACHE [33], LICENSE-MIT [34] 
+LICENSE-APACHE [33], LICENSE-MIT [34]
 
 crossbeam-utils 0.8.23 MIT OR Apache-2.0
 https://github.com/crossbeam-rs/crossbeam
 
-LICENSE-APACHE [5], LICENSE-MIT [35] 
+LICENSE-APACHE [5], LICENSE-MIT [35]
 
 crypto-common 0.1.7 MIT OR Apache-2.0
 https://github.com/RustCrypto/traits
 RustCrypto Developers
-LICENSE-APACHE [21], LICENSE-MIT [36] 
+LICENSE-APACHE [21], LICENSE-MIT [36]
 
 cursor-icon 1.2.0 MIT OR Apache-2.0 OR Zlib
 https://github.com/rust-windowing/cursor-icon
 Kirill Chibisov <contact@kchibisov.com>
-LICENSE-APACHE [37], LICENSE-MIT [38], LICENSE-ZLIB [39] 
+LICENSE-APACHE [37], LICENSE-MIT [38], LICENSE-ZLIB [39]
 
 deranged 0.5.9 MIT OR Apache-2.0
 https://github.com/jhpratt/deranged
 Jacob Pratt <jacob@jhpratt.dev>
-LICENSE-Apache [40], LICENSE-MIT [41] 
+LICENSE-Apache [40], LICENSE-MIT [41]
 
 digest 0.10.7 MIT OR Apache-2.0
 https://github.com/RustCrypto/traits
 RustCrypto Developers
-LICENSE-APACHE [21], LICENSE-MIT [42] 
+LICENSE-APACHE [21], LICENSE-MIT [42]
 
 dirs 6.0.0 MIT OR Apache-2.0
 https://github.com/soc/dirs-rs
 Simon Ochsenreither <simon@ochsenreither.de>
-LICENSE-APACHE [43], LICENSE-MIT [44] 
+LICENSE-APACHE [43], LICENSE-MIT [44]
 
 dirs-sys 0.5.0 MIT OR Apache-2.0
 https://github.com/dirs-dev/dirs-sys-rs
 Simon Ochsenreither <simon@ochsenreither.de>
-LICENSE-APACHE [43], LICENSE-MIT [44] 
+LICENSE-APACHE [43], LICENSE-MIT [44]
 
 displaydoc 0.2.7 MIT OR Apache-2.0
 https://github.com/yaahc/displaydoc
 Jane Lusby <jlusby@yaah.dev>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 dlib 0.5.3 MIT
 https://github.com/elinorbgr/dlib
 Elinor Berger <elinor@safaradeg.net>
-LICENSE.txt [45] 
+LICENSE.txt [45]
 
 document-features 0.2.12 MIT OR Apache-2.0
 https://github.com/slint-ui/document-features
 Slint Developers <info@slint.dev>
-LICENSE-APACHE [46], LICENSE-MIT [47] 
+LICENSE-APACHE [46], LICENSE-MIT [47]
 
 downcast-rs 1.2.1 MIT/Apache-2.0
 https://github.com/marcianx/downcast-rs
 Ashish Myles <marcianx@gmail.com>, Runji Wang <wangrunji0408@163.com>
-LICENSE-APACHE [18], LICENSE-MIT [48] 
+LICENSE-APACHE [18], LICENSE-MIT [48]
 
 dpi 0.1.2 Apache-2.0 AND MIT
 https://github.com/rust-windowing/winit
 
-LICENSE [33], LICENSE-LIBM-MIT [49] 
+LICENSE [33], LICENSE-LIBM-MIT [49]
 
 ecolor 0.32.3 MIT OR Apache-2.0
 https://github.com/emilk/egui
 Emil Ernerfeldt <emil.ernerfeldt@gmail.com>, Andreas Reich <reichandreas@gmx.de>
- 
+
 
 eframe 0.32.3 MIT OR Apache-2.0
 https://github.com/emilk/egui/tree/main/crates/eframe
 Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
- 
+
 
 egui 0.32.3 MIT OR Apache-2.0
 https://github.com/emilk/egui
 Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
- 
+
 
 egui-wgpu 0.32.3 MIT OR Apache-2.0
 https://github.com/emilk/egui/tree/main/crates/egui-wgpu
 Nils Hasenbanck <nils@hasenbanck.de>, embotech <opensource@embotech.com>, Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
- 
+
 
 egui-winit 0.32.3 MIT OR Apache-2.0
 https://github.com/emilk/egui/tree/main/crates/egui-winit
 Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
- 
+
 
 egui_glow 0.32.3 MIT OR Apache-2.0
 https://github.com/emilk/egui/tree/main/crates/egui_glow
 Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
- 
+
 
 emath 0.32.3 MIT OR Apache-2.0
 https://github.com/emilk/egui/tree/main/crates/emath
 Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
- 
+
 
 endi 1.1.1 MIT
 https://github.com/zeenix/endi
 Zeeshan Ali Khan <zeenix@gmail.com>
-LICENSE-MIT [4] 
+LICENSE-MIT [4]
 
 enumflags2 0.7.12 MIT OR Apache-2.0
 https://github.com/meithecatte/enumflags2
 maik klein <maikklein@googlemail.com>, Maja Kądziołka <maya@compilercrim.es>
-LICENSE-APACHE [50], LICENSE-MIT [51] 
+LICENSE-APACHE [50], LICENSE-MIT [51]
 
 enumflags2_derive 0.7.12 MIT OR Apache-2.0
 https://github.com/meithecatte/enumflags2
 maik klein <maikklein@googlemail.com>, Maja Kądziołka <maya@compilercrim.es>
-LICENSE-APACHE [52], LICENSE-MIT [53] 
+LICENSE-APACHE [52], LICENSE-MIT [53]
 
 epaint 0.32.3 MIT OR Apache-2.0
 https://github.com/emilk/egui/tree/main/crates/epaint
 Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
- 
+
 
 epaint_default_fonts 0.32.3 (MIT OR Apache-2.0) AND OFL-1.1 AND Ubuntu-font-1.0
 https://github.com/emilk/egui/tree/main/crates/epaint_default_fonts
 Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
- 
+
 
 equivalent 1.0.3 Apache-2.0 OR MIT
 https://github.com/indexmap-rs/equivalent
 
-LICENSE-APACHE [5], LICENSE-MIT [54] 
+LICENSE-APACHE [5], LICENSE-MIT [54]
 
 errno 0.3.15 MIT OR Apache-2.0
 https://github.com/lambda-fairy/rust-errno
 Chris Wong <lambda.fairy@gmail.com>, Dan Gohman <dev@sunfishcode.online>
-LICENSE-APACHE [5], LICENSE-MIT [55] 
+LICENSE-APACHE [5], LICENSE-MIT [55]
 
 error-code 3.4.0 BSL-1.0
 https://github.com/DoumanAsh/error-code
 Douman <douman@gmx.se>
-LICENSE [56] 
+LICENSE [56]
 
 event-listener 5.4.2 Apache-2.0 OR MIT
 https://github.com/smol-rs/event-listener
 Stjepan Glavina <stjepang@gmail.com>, John Nunley <dev@notgull.net>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 event-listener-strategy 0.5.4 Apache-2.0 OR MIT
 https://github.com/smol-rs/event-listener-strategy
 John Nunley <dev@notgull.net>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 fastrand 2.5.0 Apache-2.0 OR MIT
 https://github.com/smol-rs/fastrand
 Stjepan Glavina <stjepang@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 fax 0.2.7 MIT
 https://github.com/pdf-rs/fax
 Sebastian K <s3bk@protonmail.com>
-LICENSE [57] 
+LICENSE [57]
 
 fdeflate 0.3.7 MIT OR Apache-2.0
 https://github.com/image-rs/fdeflate
 The image-rs Developers
-LICENSE-APACHE [1], LICENSE-MIT [58] 
+LICENSE-APACHE [1], LICENSE-MIT [58]
 
 find-msvc-tools 0.1.18 MIT OR Apache-2.0
 https://github.com/rust-lang/cc-rs
 
-LICENSE-APACHE [5], LICENSE-MIT [29] 
+LICENSE-APACHE [5], LICENSE-MIT [29]
 
 flate2 1.1.11 MIT OR Apache-2.0
 https://github.com/rust-lang/flate2-rs
 Alex Crichton <alex@alexcrichton.com>, Josh Triplett <josh@joshtriplett.org>
-LICENSE-APACHE [5], LICENSE-MIT [59] 
+LICENSE-APACHE [5], LICENSE-MIT [59]
 
 foldhash 0.1.5 Zlib
 https://github.com/orlp/foldhash
 Orson Peters <orsonpeters@gmail.com>
-LICENSE [60] 
+LICENSE [60]
 
 form_urlencoded 1.2.3 MIT OR Apache-2.0
 https://github.com/servo/rust-url
 The rust-url developers
-LICENSE-APACHE [5], LICENSE-MIT [61] 
+LICENSE-APACHE [5], LICENSE-MIT [61]
 
 futures-channel 0.3.34 MIT OR Apache-2.0
 https://github.com/rust-lang/futures-rs
 
-LICENSE-APACHE [62], LICENSE-MIT [63] 
+LICENSE-APACHE [62], LICENSE-MIT [63]
 
 futures-core 0.3.34 MIT OR Apache-2.0
 https://github.com/rust-lang/futures-rs
 
-LICENSE-APACHE [62], LICENSE-MIT [63] 
+LICENSE-APACHE [62], LICENSE-MIT [63]
 
 futures-io 0.3.34 MIT OR Apache-2.0
 https://github.com/rust-lang/futures-rs
 
-LICENSE-APACHE [62], LICENSE-MIT [63] 
+LICENSE-APACHE [62], LICENSE-MIT [63]
 
 futures-lite 2.7.0 Apache-2.0 OR MIT
 https://github.com/smol-rs/futures-lite
 Stjepan Glavina <stjepang@gmail.com>, Contributors to futures-rs
-LICENSE-APACHE [5], LICENSE-MIT [4], LICENSE-THIRD-PARTY [15] 
+LICENSE-APACHE [5], LICENSE-MIT [4], LICENSE-THIRD-PARTY [15]
 
 futures-macro 0.3.34 MIT OR Apache-2.0
 https://github.com/rust-lang/futures-rs
 
-LICENSE-APACHE [62], LICENSE-MIT [63] 
+LICENSE-APACHE [62], LICENSE-MIT [63]
 
 futures-task 0.3.34 MIT OR Apache-2.0
 https://github.com/rust-lang/futures-rs
 
-LICENSE-APACHE [62], LICENSE-MIT [63] 
+LICENSE-APACHE [62], LICENSE-MIT [63]
 
 futures-util 0.3.34 MIT OR Apache-2.0
 https://github.com/rust-lang/futures-rs
 
-LICENSE-APACHE [62], LICENSE-MIT [63] 
+LICENSE-APACHE [62], LICENSE-MIT [63]
 
 generic-array 0.14.7 MIT
 https://github.com/fizyk20/generic-array.git
 Bartłomiej Kamiński <fizyk20@gmail.com>, Aaron Trent <novacrazy@gmail.com>
-LICENSE [64] 
+LICENSE [64]
 
 gethostname 1.1.0 Apache-2.0
 https://codeberg.org/swsnr/gethostname.rs.git
 Sebastian Wiesner <sebastian@swsnr.de>
-LICENSE [5] 
+LICENSE [5]
 
 getrandom 0.2.17 MIT OR Apache-2.0
 https://github.com/rust-random/getrandom
 The Rand Project Developers
-LICENSE-APACHE [65], LICENSE-MIT [66] 
+LICENSE-APACHE [65], LICENSE-MIT [66]
 
 getrandom 0.3.4 MIT OR Apache-2.0
 https://github.com/rust-random/getrandom
 The Rand Project Developers
-LICENSE-APACHE [65], LICENSE-MIT [67] 
+LICENSE-APACHE [65], LICENSE-MIT [67]
 
 getrandom 0.4.4 MIT OR Apache-2.0
 https://github.com/rust-random/getrandom
 The Rand Project Developers
-LICENSE-APACHE [65], LICENSE-MIT [68] 
+LICENSE-APACHE [65], LICENSE-MIT [68]
 
 gl_generator 0.14.0 Apache-2.0
 https://github.com/brendanzab/gl-rs/
 Brendan Zabarauskas <bjzaba@yahoo.com.au>, Corey Richardson, Arseny Kapoulkine
- 
+
 
 glow 0.16.0 MIT OR Apache-2.0 OR Zlib
 https://github.com/grovesNL/glow
 Joshua Groves <josh@joshgroves.com>, Dzmitry Malyshau <kvarkus@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [4], LICENSE-ZLIB [69] 
+LICENSE-APACHE [5], LICENSE-MIT [4], LICENSE-ZLIB [69]
 
 glutin 0.32.3 Apache-2.0
 https://github.com/rust-windowing/glutin
 Kirill Chibisov <contact@kchibisov.com>
-LICENSE [70] 
+LICENSE [70]
 
 glutin-winit 0.5.0 MIT
 https://github.com/rust-windowing/glutin
 Kirill Chibisov <contact@kchibisov.com>
-LICENSE [71] 
+LICENSE [71]
 
 glutin_egl_sys 0.7.1 Apache-2.0
 https://github.com/rust-windowing/glutin
 Kirill Chibisov <contact@kchibisov.com>
-LICENSE [70] 
+LICENSE [70]
 
 glutin_glx_sys 0.6.1 Apache-2.0
 https://github.com/rust-windowing/glutin
 Kirill Chibisov <contact@kchibisov.com>
-LICENSE [70] 
+LICENSE [70]
 
 glutin_wgl_sys 0.6.1 Apache-2.0
 https://github.com/rust-windowing/glutin
 Kirill Chibisov <contact@kchibisov.com>
-LICENSE [70] 
+LICENSE [70]
 
 half 2.7.1 MIT OR Apache-2.0
 https://github.com/VoidStarKat/half-rs
 Kathryn Long <squeeself@gmail.com>
-LICENSE-APACHE [1], LICENSE-MIT [72] 
+LICENSE-APACHE [1], LICENSE-MIT [72]
 
 hashbrown 0.15.5 MIT OR Apache-2.0
 https://github.com/rust-lang/hashbrown
 Amanieu d'Antras <amanieu@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [73] 
+LICENSE-APACHE [5], LICENSE-MIT [73]
 
 hashbrown 0.17.2 MIT OR Apache-2.0
 https://github.com/rust-lang/hashbrown
 
-LICENSE-APACHE [5], LICENSE-MIT [73] 
+LICENSE-APACHE [5], LICENSE-MIT [73]
 
 heck 0.5.0 MIT OR Apache-2.0
 https://github.com/withoutboats/heck
 
-LICENSE-APACHE [5], LICENSE-MIT [74] 
+LICENSE-APACHE [5], LICENSE-MIT [74]
 
 hex 0.4.3 MIT OR Apache-2.0
 https://github.com/KokaKiwi/rust-hex
 KokaKiwi <kokakiwi@kokakiwi.net>
-LICENSE-APACHE [33], LICENSE-MIT [75] 
+LICENSE-APACHE [33], LICENSE-MIT [75]
 
 hexf-parse 0.2.1 CC0-1.0
 https://github.com/lifthrasiir/hexf
 Kang Seonghoon <public+rust@mearie.org>
- 
+
 
 icu_collections 2.4.0 Unicode-3.0
 https://github.com/unicode-org/icu4x
 The ICU4X Project Developers
-LICENSE [76] 
+LICENSE [76]
 
 icu_locale_core 2.4.0 Unicode-3.0
 https://github.com/unicode-org/icu4x
 The ICU4X Project Developers
-LICENSE [76] 
+LICENSE [76]
 
 icu_normalizer 2.4.0 Unicode-3.0
 https://github.com/unicode-org/icu4x
 The ICU4X Project Developers
-LICENSE [76] 
+LICENSE [76]
 
 icu_normalizer_data 2.4.0 Unicode-3.0
 https://github.com/unicode-org/icu4x
 The ICU4X Project Developers
-LICENSE [76] 
+LICENSE [76]
 
 icu_properties 2.4.0 Unicode-3.0
 https://github.com/unicode-org/icu4x
 The ICU4X Project Developers
-LICENSE [76] 
+LICENSE [76]
 
 icu_properties_data 2.4.0 Unicode-3.0
 https://github.com/unicode-org/icu4x
 The ICU4X Project Developers
-LICENSE [76] 
+LICENSE [76]
 
 icu_provider 2.4.0 Unicode-3.0
 https://github.com/unicode-org/icu4x
 The ICU4X Project Developers
-LICENSE [76] 
+LICENSE [76]
 
 idna 1.1.0 MIT OR Apache-2.0
 https://github.com/servo/rust-url/
 The rust-url developers
-LICENSE-APACHE [5], LICENSE-MIT [77] 
+LICENSE-APACHE [5], LICENSE-MIT [77]
 
 idna_adapter 1.2.2 Apache-2.0 OR MIT
 https://github.com/hsivonen/idna_adapter
 The rust-url developers
-LICENSE-APACHE [5], LICENSE-MIT [78] 
+LICENSE-APACHE [5], LICENSE-MIT [78]
 
 if-addrs 0.14.0 MIT OR BSD-3-Clause
 https://github.com/messense/if-addrs
 MaidSafe Developers <dev@maidsafe.net>, Messense Lv <messense@icloud.com>
-LICENSE-BSD [79], LICENSE-MIT [80] 
+LICENSE-BSD [79], LICENSE-MIT [80]
 
 image 0.25.10 MIT OR Apache-2.0
 https://github.com/image-rs/image
 The image-rs Developers
-LICENSE-APACHE [1], LICENSE-MIT [58] 
+LICENSE-APACHE [1], LICENSE-MIT [58]
 
 indexmap 2.15.0 Apache-2.0 OR MIT
 https://github.com/indexmap-rs/indexmap
 
-LICENSE-APACHE [5], LICENSE-MIT [81] 
+LICENSE-APACHE [5], LICENSE-MIT [81]
 
 jobserver 0.1.36 MIT OR Apache-2.0
 https://github.com/rust-lang/jobserver-rs
 Alex Crichton <alex@alexcrichton.com>
-LICENSE-APACHE [5], LICENSE-MIT [29] 
+LICENSE-APACHE [5], LICENSE-MIT [29]
 
 khronos_api 3.1.0 Apache-2.0
 https://github.com/brendanzab/gl-rs/
 Brendan Zabarauskas <bjzaba@yahoo.com.au>, Corey Richardson, Arseny Kapoulkine, Pierre Krieger <pierre.krieger1708@gmail.com>
- 
+
 
 libc 0.2.192 MIT OR Apache-2.0
 https://github.com/rust-lang/libc
 
-LICENSE-APACHE [14], LICENSE-MIT [82] 
+LICENSE-APACHE [14], LICENSE-MIT [82]
 
 libloading 0.8.9 ISC
 https://github.com/nagisa/rust_libloading/
 Simonas Kazlauskas <libloading@kazlauskas.me>
-LICENSE [83] 
+LICENSE [83]
 
 libm 0.2.16 MIT
 https://github.com/rust-lang/compiler-builtins
 Alex Crichton <alex@alexcrichton.com>, Amanieu d'Antras <amanieu@gmail.com>, Jorge Aparicio <japaricious@gmail.com>, Trevor Gross <tg@trevorgross.com>
-LICENSE.txt [84] 
+LICENSE.txt [84]
 
 linux-raw-sys 0.12.1 Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
 https://github.com/sunfishcode/linux-raw-sys
 Dan Gohman <dev@sunfishcode.online>
-COPYRIGHT [85], LICENSE-APACHE [5], LICENSE-Apache-2.0_WITH_LLVM-exception [86], LICENSE-MIT [4] 
+COPYRIGHT [85], LICENSE-APACHE [5], LICENSE-Apache-2.0_WITH_LLVM-exception [86], LICENSE-MIT [4]
 
 linux-raw-sys 0.4.15 Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
 https://github.com/sunfishcode/linux-raw-sys
 Dan Gohman <dev@sunfishcode.online>
-COPYRIGHT [85], LICENSE-APACHE [5], LICENSE-Apache-2.0_WITH_LLVM-exception [86], LICENSE-MIT [4] 
+COPYRIGHT [85], LICENSE-APACHE [5], LICENSE-Apache-2.0_WITH_LLVM-exception [86], LICENSE-MIT [4]
 
 litemap 0.8.3 Unicode-3.0
 https://github.com/unicode-org/icu4x
 The ICU4X Project Developers
-LICENSE [76] 
+LICENSE [76]
 
 litrs 1.1.0 MIT OR Apache-2.0
 https://github.com/LukasKalbertodt/litrs
 Lukas Kalbertodt <lukas.kalbertodt@gmail.com>
-LICENSE-APACHE [14], LICENSE-MIT [87] 
+LICENSE-APACHE [14], LICENSE-MIT [87]
 
 lock_api 0.4.14 MIT OR Apache-2.0
 https://github.com/Amanieu/parking_lot
 Amanieu d'Antras <amanieu@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [88] 
+LICENSE-APACHE [5], LICENSE-MIT [88]
 
 log 0.4.35 MIT OR Apache-2.0
 https://github.com/rust-lang/log
 The Rust Project Developers
-LICENSE-APACHE [5], LICENSE-MIT [20] 
+LICENSE-APACHE [5], LICENSE-MIT [20]
 
 memchr 2.8.4 Unlicense OR MIT
 https://github.com/BurntSushi/memchr
 Andrew Gallant <jamslam@gmail.com>, bluss
-COPYING [89], LICENSE-MIT [26] 
+COPYING [89], LICENSE-MIT [26]
 
 memmap2 0.9.12 MIT OR Apache-2.0
 https://github.com/RazrFalcon/memmap2-rs
 Dan Burkert <dan@danburkert.com>, Yevhenii Reizner <razrfalcon@gmail.com>, The Contributors
-LICENSE-APACHE [90], LICENSE-MIT [91] 
+LICENSE-APACHE [90], LICENSE-MIT [91]
 
 memoffset 0.9.1 MIT
 https://github.com/Gilnaa/memoffset
 Gilad Naaman <gilad.naaman@gmail.com>
-LICENSE [92] 
+LICENSE [92]
 
 miniz_oxide 0.8.9 MIT OR Zlib OR Apache-2.0
 https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide
 Frommi <daniil.liferenko@gmail.com>, oyvindln <oyvindln@users.noreply.github.com>, Rich Geldreich richgel99@gmail.com
-LICENSE [93], LICENSE-APACHE.md [1], LICENSE-MIT.md [94], LICENSE-ZLIB.md [95] 
+LICENSE [93], LICENSE-APACHE.md [1], LICENSE-MIT.md [94], LICENSE-ZLIB.md [95]
 
 miniz_oxide 0.9.1 MIT OR Zlib OR Apache-2.0
 https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide
 Frommi <daniil.liferenko@gmail.com>, oyvindln <oyvindln@users.noreply.github.com>, Rich Geldreich richgel99@gmail.com
-LICENSE [93], LICENSE-APACHE.md [1], LICENSE-MIT.md [94], LICENSE-ZLIB.md [95] 
+LICENSE [93], LICENSE-APACHE.md [1], LICENSE-MIT.md [94], LICENSE-ZLIB.md [95]
 
 moxcms 0.8.2 BSD-3-Clause OR Apache-2.0
 https://github.com/awxkee/moxcms.git
 Radzivon Bartoshyk
-LICENSE-APACHE.md [96], LICENSE.md [97] 
+LICENSE-APACHE.md [96], LICENSE.md [97]
 
 naga 25.0.1 MIT OR Apache-2.0
 https://github.com/gfx-rs/wgpu/tree/trunk/naga
 gfx-rs developers
- 
+
 
 nohash-hasher 0.2.0 Apache-2.0 OR MIT
 https://github.com/paritytech/nohash-hasher
 Parity Technologies <admin@parity.io>
-LICENSE-APACHE [9], LICENSE-MIT [98] 
+LICENSE-APACHE [9], LICENSE-MIT [98]
 
 num-conv 0.2.2 MIT OR Apache-2.0
 https://github.com/jhpratt/num-conv
 Jacob Pratt <jacob@jhpratt.dev>
-LICENSE-Apache [1], LICENSE-MIT [99] 
+LICENSE-Apache [1], LICENSE-MIT [99]
 
 num-traits 0.2.19 MIT OR Apache-2.0
 https://github.com/rust-num/num-traits
 The Rust Project Developers
-LICENSE-APACHE [5], LICENSE-MIT [20] 
+LICENSE-APACHE [5], LICENSE-MIT [20]
 
 once_cell 1.21.4 MIT OR Apache-2.0
 https://github.com/matklad/once_cell
 Aleksey Kladov <aleksey.kladov@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 option-ext 0.2.0 MPL-2.0
 https://github.com/soc/option-ext.git
 Simon Ochsenreither <simon@ochsenreither.de>
-LICENSE.txt [100] 
+LICENSE.txt [100]
 
 ordered-stream 0.2.1 MIT OR Apache-2.0
 https://github.com/z-galaxy/ordered-stream
 Daniel De Graaf <code@danieldg.net>, Zeeshan Ali Khan <zeenix@z-gala.xyz>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 owned_ttf_parser 0.25.3 Apache-2.0
 https://github.com/alexheretic/owned-ttf-parser
 Alex Butler <alexheretic@gmail.com>
-LICENSE [1] 
+LICENSE [1]
 
 parking 2.2.1 Apache-2.0 OR MIT
 https://github.com/smol-rs/parking
 Stjepan Glavina <stjepang@gmail.com>, The Rust Project Developers
-LICENSE-APACHE [5], LICENSE-MIT [4], LICENSE-THIRD-PARTY [101] 
+LICENSE-APACHE [5], LICENSE-MIT [4], LICENSE-THIRD-PARTY [101]
 
 parking_lot 0.12.5 MIT OR Apache-2.0
 https://github.com/Amanieu/parking_lot
 Amanieu d'Antras <amanieu@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [88] 
+LICENSE-APACHE [5], LICENSE-MIT [88]
 
 parking_lot_core 0.9.12 MIT OR Apache-2.0
 https://github.com/Amanieu/parking_lot
 Amanieu d'Antras <amanieu@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [88] 
+LICENSE-APACHE [5], LICENSE-MIT [88]
 
 pem 3.0.6 MIT
 https://github.com/jcreekmore/pem-rs.git
 Jonathan Creekmore <jonathan@thecreekmores.org>
-LICENSE.md [102] 
+LICENSE.md [102]
 
 percent-encoding 2.3.2 MIT OR Apache-2.0
 https://github.com/servo/rust-url/
 The rust-url developers
-LICENSE-APACHE [5], LICENSE-MIT [77] 
+LICENSE-APACHE [5], LICENSE-MIT [77]
 
 pin-project-lite 0.2.19 Apache-2.0 OR MIT
 https://github.com/taiki-e/pin-project-lite
 
-LICENSE-APACHE [1], LICENSE-MIT [4] 
+LICENSE-APACHE [1], LICENSE-MIT [4]
 
 piper 0.2.5 MIT OR Apache-2.0
 https://github.com/smol-rs/piper
 Stjepan Glavina <stjepang@gmail.com>, John Nunley <dev@notgull.net>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 pkg-config 0.3.34 MIT OR Apache-2.0
 https://github.com/rust-lang/pkg-config-rs
 Alex Crichton <alex@alexcrichton.com>
-LICENSE-APACHE [5], LICENSE-MIT [29] 
+LICENSE-APACHE [5], LICENSE-MIT [29]
 
 png 0.17.16 MIT OR Apache-2.0
 https://github.com/image-rs/image-png
 The image-rs Developers
-LICENSE-APACHE [5], LICENSE-MIT [103] 
+LICENSE-APACHE [5], LICENSE-MIT [103]
 
 png 0.18.1 MIT OR Apache-2.0
 https://github.com/image-rs/image-png
 The image-rs Developers
-LICENSE-APACHE [5], LICENSE-MIT [103] 
+LICENSE-APACHE [5], LICENSE-MIT [103]
 
 polling 3.12.0 Apache-2.0 OR MIT
 https://github.com/smol-rs/polling
 Stjepan Glavina <stjepang@gmail.com>, John Nunley <dev@notgull.net>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 pollster 0.4.0 Apache-2.0/MIT
 https://github.com/zesterer/pollster
 Joshua Barretto <joshua.s.barretto@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [104] 
+LICENSE-APACHE [5], LICENSE-MIT [104]
 
 potential_utf 0.1.6 Unicode-3.0
 https://github.com/unicode-org/icu4x
 The ICU4X Project Developers
-LICENSE [76] 
+LICENSE [76]
 
 powerfmt 0.2.1 MIT OR Apache-2.0
 https://github.com/jhpratt/powerfmt
 Jacob Pratt <jacob@jhpratt.dev>
-LICENSE-Apache [105], LICENSE-MIT [106] 
+LICENSE-Apache [105], LICENSE-MIT [106]
 
 ppv-lite86 0.2.21 MIT OR Apache-2.0
 https://github.com/cryptocorrosion/cryptocorrosion
 The CryptoCorrosion Contributors
-LICENSE-APACHE [107], LICENSE-MIT [108] 
+LICENSE-APACHE [107], LICENSE-MIT [108]
 
 proc-macro-crate 3.5.0 MIT OR Apache-2.0
 https://github.com/bkchr/proc-macro-crate
 Bastian Köcher <git@kchr.de>
-LICENSE-APACHE [3], LICENSE-MIT [4] 
+LICENSE-APACHE [3], LICENSE-MIT [4]
 
 proc-macro2 1.0.107 MIT OR Apache-2.0
 https://github.com/dtolnay/proc-macro2
 David Tolnay <dtolnay@gmail.com>, Alex Crichton <alex@alexcrichton.com>
-LICENSE-APACHE [14], LICENSE-MIT [4] 
+LICENSE-APACHE [14], LICENSE-MIT [4]
 
 profiling 1.0.18 MIT OR Apache-2.0
 https://github.com/aclysma/profiling
 Philip Degarmo <aclysma@gmail.com>
- 
+
 
 pxfm 0.2.3 BSD-3-Clause OR Apache-2.0
 https://github.com/awxkee/pxfm
 Radzivon Bartoshyk
-LICENSE-APACHE.md [96], LICENSE.md [97] 
+LICENSE-APACHE.md [96], LICENSE.md [97]
 
 qrcode 0.14.1 MIT OR Apache-2.0
 https://github.com/kennytm/qrcode-rust
 kennytm <kennytm@gmail.com>
-LICENSE-APACHE.txt [9], LICENSE-MIT.txt [109] 
+LICENSE-APACHE.txt [9], LICENSE-MIT.txt [109]
 
 quick-error 2.0.1 MIT/Apache-2.0
 http://github.com/tailhook/quick-error
 Paul Colomiets <paul@colomiets.name>, Colin Kiegel <kiegel@gmx.de>
-LICENSE-APACHE [33], LICENSE-MIT [110] 
+LICENSE-APACHE [33], LICENSE-MIT [110]
 
 quick-xml 0.41.0 MIT
 https://github.com/tafia/quick-xml
 
-LICENSE-MIT.md [111] 
+LICENSE-MIT.md [111]
 
 quote 1.0.47 MIT OR Apache-2.0
 https://github.com/dtolnay/quote
 David Tolnay <dtolnay@gmail.com>
-LICENSE-APACHE [14], LICENSE-MIT [4] 
+LICENSE-APACHE [14], LICENSE-MIT [4]
 
 rand 0.8.8 MIT OR Apache-2.0
 https://github.com/rust-random/rand
 The Rand Project Developers, The Rust Project Developers
-COPYRIGHT [112], LICENSE-APACHE [113], LICENSE-MIT [114] 
+COPYRIGHT [112], LICENSE-APACHE [113], LICENSE-MIT [114]
 
 rand 0.9.5 MIT OR Apache-2.0
 https://github.com/rust-random/rand
 The Rand Project Developers, The Rust Project Developers
-COPYRIGHT [112], LICENSE-APACHE [113], LICENSE-MIT [114] 
+COPYRIGHT [112], LICENSE-APACHE [113], LICENSE-MIT [114]
 
 rand_chacha 0.3.1 MIT OR Apache-2.0
 https://github.com/rust-random/rand
 The Rand Project Developers, The Rust Project Developers, The CryptoCorrosion Contributors
-COPYRIGHT [112], LICENSE-APACHE [65], LICENSE-MIT [114] 
+COPYRIGHT [112], LICENSE-APACHE [65], LICENSE-MIT [114]
 
 rand_chacha 0.9.0 MIT OR Apache-2.0
 https://github.com/rust-random/rand
 The Rand Project Developers, The Rust Project Developers, The CryptoCorrosion Contributors
-COPYRIGHT [112], LICENSE-APACHE [113], LICENSE-MIT [114] 
+COPYRIGHT [112], LICENSE-APACHE [113], LICENSE-MIT [114]
 
 rand_core 0.6.4 MIT OR Apache-2.0
 https://github.com/rust-random/rand
 The Rand Project Developers, The Rust Project Developers
-COPYRIGHT [112], LICENSE-APACHE [115], LICENSE-MIT [114] 
+COPYRIGHT [112], LICENSE-APACHE [115], LICENSE-MIT [114]
 
 rand_core 0.9.5 MIT OR Apache-2.0
 https://github.com/rust-random/rand
 The Rand Project Developers, The Rust Project Developers
-COPYRIGHT [112], LICENSE-APACHE [115], LICENSE-MIT [114] 
+COPYRIGHT [112], LICENSE-APACHE [115], LICENSE-MIT [114]
 
 raw-window-handle 0.6.2 MIT OR Apache-2.0 OR Zlib
 https://github.com/rust-windowing/raw-window-handle
 Osspial <osspial@gmail.com>
-LICENSE-APACHE.md [1], LICENSE-MIT.md [116], LICENSE-ZLIB.md [117] 
+LICENSE-APACHE.md [1], LICENSE-MIT.md [116], LICENSE-ZLIB.md [117]
 
 rcgen 0.13.2 MIT OR Apache-2.0
 https://github.com/rustls/rcgen
 
-LICENSE [118] 
+LICENSE [118]
 
 renderdoc-sys 1.1.0 MIT OR Apache-2.0
 https://github.com/ebkalderon/renderdoc-rs
 Eyal Kalderon <ebkalderon@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [119] 
+LICENSE-APACHE [5], LICENSE-MIT [119]
 
 rfd 0.15.4 MIT
 https://github.com/PolyMeilex/rfd
 Poly <marynczak.bartlomiej@gmail.com>
-LICENSE [120] 
+LICENSE [120]
 
 ring 0.17.14 Apache-2.0 AND ISC
 https://github.com/briansmith/ring
 
-LICENSE [121], LICENSE-BoringSSL [122], LICENSE-other-bits [123] 
+LICENSE [121], LICENSE-BoringSSL [122], LICENSE-other-bits [123]
 
 rustc-hash 1.1.0 Apache-2.0/MIT
 https://github.com/rust-lang-nursery/rustc-hash
 The Rust Project Developers
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 rustc-hash 2.1.5 Apache-2.0 OR MIT
 https://github.com/rust-lang/rustc-hash
 The Rust Project Developers
-LICENSE-APACHE [14], LICENSE-MIT [4] 
+LICENSE-APACHE [14], LICENSE-MIT [4]
 
 rustix 0.38.44 Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
 https://github.com/bytecodealliance/rustix
 Dan Gohman <dev@sunfishcode.online>, Jakub Konka <kubkon@jakubkonka.com>
-COPYRIGHT [124], LICENSE-APACHE [5], LICENSE-Apache-2.0_WITH_LLVM-exception [86], LICENSE-MIT [4] 
+COPYRIGHT [124], LICENSE-APACHE [5], LICENSE-Apache-2.0_WITH_LLVM-exception [86], LICENSE-MIT [4]
 
 rustix 1.1.7 Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
 https://github.com/bytecodealliance/rustix
 Dan Gohman <dev@sunfishcode.online>, Jakub Konka <kubkon@jakubkonka.com>
-COPYRIGHT [124], LICENSE-APACHE [5], LICENSE-Apache-2.0_WITH_LLVM-exception [86], LICENSE-MIT [4] 
+COPYRIGHT [124], LICENSE-APACHE [5], LICENSE-Apache-2.0_WITH_LLVM-exception [86], LICENSE-MIT [4]
 
 rustls 0.23.49 Apache-2.0 OR ISC OR MIT
 https://github.com/rustls/rustls
 
-LICENSE-APACHE [5], LICENSE-ISC [125], LICENSE-MIT [126] 
+LICENSE-APACHE [5], LICENSE-ISC [125], LICENSE-MIT [126]
 
 rustls-pki-types 1.16.0 MIT OR Apache-2.0
 https://github.com/rustls/pki-types
 
-LICENSE-APACHE [127], LICENSE-MIT [128] 
+LICENSE-APACHE [127], LICENSE-MIT [128]
 
 rustls-webpki 0.103.17 ISC
 https://github.com/rustls/webpki
 
-LICENSE [129] 
+LICENSE [129]
 
 rustversion 1.0.23 MIT OR Apache-2.0
 https://github.com/dtolnay/rustversion
 David Tolnay <dtolnay@gmail.com>
-LICENSE-APACHE [14], LICENSE-MIT [4] 
+LICENSE-APACHE [14], LICENSE-MIT [4]
 
 scoped-tls 1.0.1 MIT/Apache-2.0
 https://github.com/alexcrichton/scoped-tls
 Alex Crichton <alex@alexcrichton.com>
-LICENSE-APACHE [5], LICENSE-MIT [29] 
+LICENSE-APACHE [5], LICENSE-MIT [29]
 
 scopeguard 1.2.0 MIT OR Apache-2.0
 https://github.com/bluss/scopeguard
 bluss
-LICENSE-APACHE [5], LICENSE-MIT [130] 
+LICENSE-APACHE [5], LICENSE-MIT [130]
 
 serde 1.0.230 MIT OR Apache-2.0
 https://github.com/serde-rs/serde
 Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>
-LICENSE-APACHE [14], LICENSE-MIT [4] 
+LICENSE-APACHE [14], LICENSE-MIT [4]
 
 serde_core 1.0.230 MIT OR Apache-2.0
 https://github.com/serde-rs/serde
 Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>
-LICENSE-APACHE [14], LICENSE-MIT [4] 
+LICENSE-APACHE [14], LICENSE-MIT [4]
 
 serde_derive 1.0.230 MIT OR Apache-2.0
 https://github.com/serde-rs/serde
 Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>
-LICENSE-APACHE [14], LICENSE-MIT [4] 
+LICENSE-APACHE [14], LICENSE-MIT [4]
 
 serde_repr 0.1.21 MIT OR Apache-2.0
 https://github.com/dtolnay/serde-repr
 David Tolnay <dtolnay@gmail.com>
-LICENSE-APACHE [14], LICENSE-MIT [4] 
+LICENSE-APACHE [14], LICENSE-MIT [4]
 
 sha2 0.10.9 MIT OR Apache-2.0
 https://github.com/RustCrypto/hashes
 RustCrypto Developers
-LICENSE-APACHE [21], LICENSE-MIT [131] 
+LICENSE-APACHE [21], LICENSE-MIT [131]
 
 shlex 2.0.1 MIT OR Apache-2.0
 https://github.com/comex/rust-shlex
 comex <comexk@gmail.com>, Fenhl <fenhl@fenhl.net>, Adrian Taylor <adetaylor@chromium.org>, Alex Touchet <alextouchet@outlook.com>, Daniel Parks <dp+git@oxidized.org>, Garrett Berg <googberg@gmail.com>
-LICENSE-APACHE [132], LICENSE-MIT [133] 
+LICENSE-APACHE [132], LICENSE-MIT [133]
 
 signal-hook-registry 1.4.9 MIT OR Apache-2.0
 https://github.com/vorner/signal-hook
 Michal 'vorner' Vaner <vorner@vorner.cz>, Masaki Hara <ackie.h.gmai@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [134] 
+LICENSE-APACHE [5], LICENSE-MIT [134]
 
 simd-adler32 0.3.10 MIT
 https://github.com/mcountryman/simd-adler32
 Marvin Countryman <me@maar.vin>
-LICENSE.md [135] 
+LICENSE.md [135]
 
 slab 0.4.12 MIT
 https://github.com/tokio-rs/slab
 Carl Lerche <me@carllerche.com>
-LICENSE [136] 
+LICENSE [136]
 
 smallvec 1.16.7 MIT OR Apache-2.0
 https://github.com/smallvec/smallvec
 The Servo Project Developers
-LICENSE-APACHE [5], LICENSE-MIT [137] 
+LICENSE-APACHE [5], LICENSE-MIT [137]
 
 smithay-client-toolkit 0.19.2 MIT
 https://github.com/smithay/client-toolkit
 Elinor Berger <elinor@safaradeg.net>, i509VCB <mail@i509.me>, Ashley Wulber <ashley@system76.com>
-LICENSE.txt [27] 
+LICENSE.txt [27]
 
 smithay-client-toolkit 0.20.0 MIT
 https://github.com/smithay/client-toolkit
 Elinor Berger <elinor@safaradeg.net>, i509VCB <mail@i509.me>, Ashley Wulber <ashley@system76.com>
-LICENSE.txt [27] 
+LICENSE.txt [27]
 
 smithay-clipboard 0.7.3 MIT
 https://github.com/smithay/smithay-clipboard
 Kirill Chibisov <contact@kchibisov.com>, Elinor Berger <elinor@safaradeg.net>
-LICENSE [138] 
+LICENSE [138]
 
 smol_str 0.2.2 MIT OR Apache-2.0
 https://github.com/rust-analyzer/smol_str
 Aleksey Kladov <aleksey.kladov@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [4] 
+LICENSE-APACHE [5], LICENSE-MIT [4]
 
 stable_deref_trait 1.2.1 MIT OR Apache-2.0
 https://github.com/storyyeller/stable_deref_trait
 Robert Grosse <n210241048576@gmail.com>
-LICENSE-APACHE [5], LICENSE-MIT [139] 
+LICENSE-APACHE [5], LICENSE-MIT [139]
 
 static_assertions 1.1.0 MIT OR Apache-2.0
 https://github.com/nvzqz/static-assertions-rs
 Nikolai Vazquez
-LICENSE-APACHE [9], LICENSE-MIT [140] 
+LICENSE-APACHE [9], LICENSE-MIT [140]
 
 strum 0.26.3 MIT
 https://github.com/Peternator7/strum
 Peter Glotfelty <peter.glotfelty@microsoft.com>
-LICENSE [141] 
+LICENSE [141]
 
 strum_macros 0.26.4 MIT
 https://github.com/Peternator7/strum
 Peter Glotfelty <peter.glotfelty@microsoft.com>
-LICENSE [141] 
+LICENSE [141]
 
 subtle 2.6.1 BSD-3-Clause
 https://github.com/dalek-cryptography/subtle
 Isis Lovecruft <isis@patternsinthevoid.net>, Henry de Valence <hdevalence@hdevalence.ca>
-LICENSE [142] 
+LICENSE [142]
 
 syn 2.0.119 MIT OR Apache-2.0
 https://github.com/dtolnay/syn
 David Tolnay <dtolnay@gmail.com>
-LICENSE-APACHE [14], LICENSE-MIT [4] 
+LICENSE-APACHE [14], LICENSE-MIT [4]
 
 syn 3.0.10 MIT OR Apache-2.0
 https://github.com/dtolnay/syn
 David Tolnay <dtolnay@gmail.com>
-LICENSE-APACHE [14], LICENSE-MIT [4] 
+LICENSE-APACHE [14], LICENSE-MIT [4]
 
 synstructure 0.14.0 MIT
 https://github.com/mystor/synstructure
 Nika Layzell <nika@thelayzells.com>
-LICENSE [143] 
+LICENSE [143]
 
 tempfile 3.27.0 MIT OR Apache-2.0
 https://github.com/Stebalien/tempfile
 Steven Allen <steven@stebalien.com>, The Rust Project Developers, Ashley Mannix <ashleymannix@live.com.au>, Jason White <me@jasonwhite.io>
-LICENSE-APACHE [5], LICENSE-MIT [144] 
+LICENSE-APACHE [5], LICENSE-MIT [144]
 
 termcolor 1.4.1 Unlicense OR MIT
 https://github.com/BurntSushi/termcolor
 Andrew Gallant <jamslam@gmail.com>
-COPYING [89], LICENSE-MIT [26] 
+COPYING [89], LICENSE-MIT [26]
 
 thiserror 1.0.69 MIT OR Apache-2.0
 https://github.com/dtolnay/thiserror
 David Tolnay <dtolnay@gmail.com>
-LICENSE-APACHE [14], LICENSE-MIT [4] 
+LICENSE-APACHE [14], LICENSE-MIT [4]
 
 thiserror 2.0.24 MIT OR Apache-2.0
 https://github.com/dtolnay/thiserror
 David Tolnay <dtolnay@gmail.com>
-LICENSE-APACHE [14], LICENSE-MIT [4] 
+LICENSE-APACHE [14], LICENSE-MIT [4]
 
 thiserror-impl 1.0.69 MIT OR Apache-2.0
 https://github.com/dtolnay/thiserror
 David Tolnay <dtolnay@gmail.com>
-LICENSE-APACHE [14], LICENSE-MIT [4] 
+LICENSE-APACHE [14], LICENSE-MIT [4]
 
 thiserror-impl 2.0.24 MIT OR Apache-2.0
 https://github.com/dtolnay/thiserror
 David Tolnay <dtolnay@gmail.com>
-LICENSE-APACHE [14], LICENSE-MIT [4] 
+LICENSE-APACHE [14], LICENSE-MIT [4]
 
 tiff 0.11.3 MIT
 https://github.com/image-rs/image-tiff
 The image-rs Developers
-LICENSE [145] 
+LICENSE [145]
 
 time 0.3.55 MIT OR Apache-2.0
 https://github.com/time-rs/time
 Jacob Pratt <open-source@jhpratt.dev>, Time contributors
-LICENSE-Apache [1], LICENSE-MIT [146] 
+LICENSE-Apache [1], LICENSE-MIT [146]
 
 time-core 0.1.9 MIT OR Apache-2.0
 https://github.com/time-rs/time
 Jacob Pratt <open-source@jhpratt.dev>, Time contributors
-LICENSE-Apache [1], LICENSE-MIT [146] 
+LICENSE-Apache [1], LICENSE-MIT [146]
 
 tinystr 0.8.5 Unicode-3.0
 https://github.com/unicode-org/icu4x
 The ICU4X Project Developers
-LICENSE [76] 
+LICENSE [76]
 
 toml_datetime 1.1.3+spec-1.1.0 MIT OR Apache-2.0
 https://github.com/toml-rs/toml
 
-LICENSE-APACHE [147], LICENSE-MIT [148] 
+LICENSE-APACHE [147], LICENSE-MIT [148]
 
 toml_edit 0.25.22+spec-1.1.0 MIT OR Apache-2.0
 https://github.com/toml-rs/toml
 
-LICENSE-APACHE [147], LICENSE-MIT [148] 
+LICENSE-APACHE [147], LICENSE-MIT [148]
 
 toml_parser 1.1.7+spec-1.1.0 MIT OR Apache-2.0
 https://github.com/toml-rs/toml
 
-LICENSE-APACHE [147], LICENSE-MIT [148] 
+LICENSE-APACHE [147], LICENSE-MIT [148]
 
 tracing 0.1.45 MIT
 https://github.com/tokio-rs/tracing
 Eliza Weisman <eliza@buoyant.io>, Tokio Contributors <team@tokio.rs>
-LICENSE [149] 
+LICENSE [149]
 
 tracing-attributes 0.1.32 MIT
 https://github.com/tokio-rs/tracing
 Tokio Contributors <team@tokio.rs>, Eliza Weisman <eliza@buoyant.io>, David Barsky <dbarsky@amazon.com>
-LICENSE [149] 
+LICENSE [149]
 
 tracing-core 0.1.37 MIT
 https://github.com/tokio-rs/tracing
 Tokio Contributors <team@tokio.rs>
-LICENSE [149] 
+LICENSE [149]
 
 ttf-parser 0.25.1 MIT OR Apache-2.0
 https://github.com/harfbuzz/ttf-parser
 Caleb Maclennan <caleb@alerque.com>, Laurenz Stampfl <laurenz.stampfl@gmail.com>, Yevhenii Reizner <razrfalcon@gmail.com>, خالد حسني (Khaled Hosny) <khaled@aliftype.com>
-LICENSE-APACHE [5], LICENSE-MIT [150] 
+LICENSE-APACHE [5], LICENSE-MIT [150]
 
 type-map 0.5.1 MIT/Apache-2.0
 https://github.com/kardeiz/type-map
 Jacob Brown <kardeiz@gmail.com>
-LICENSE-APACHE [151], LICENSE-MIT [152] 
+LICENSE-APACHE [151], LICENSE-MIT [152]
 
 typenum 1.20.1 MIT OR Apache-2.0
 https://github.com/paholg/typenum
 
-LICENSE [153], LICENSE-APACHE [154], LICENSE-MIT [155] 
+LICENSE [153], LICENSE-APACHE [154], LICENSE-MIT [155]
 
 unicode-ident 1.0.27 (MIT OR Apache-2.0) AND Unicode-3.0
 https://github.com/dtolnay/unicode-ident
 David Tolnay <dtolnay@gmail.com>
-LICENSE-APACHE [14], LICENSE-MIT [4], LICENSE-UNICODE [156] 
+LICENSE-APACHE [14], LICENSE-MIT [4], LICENSE-UNICODE [156]
 
 unicode-segmentation 1.14.0 MIT OR Apache-2.0
 https://github.com/unicode-rs/unicode-segmentation
 kwantam <kwantam@gmail.com>, Manish Goregaokar <manishsmail@gmail.com>
-COPYRIGHT [157], LICENSE-APACHE [5], LICENSE-MIT [74] 
+COPYRIGHT [157], LICENSE-APACHE [5], LICENSE-MIT [74]
 
 unicode-width 0.2.3 MIT OR Apache-2.0
 https://github.com/unicode-rs/unicode-width
 kwantam <kwantam@gmail.com>, Manish Goregaokar <manishsmail@gmail.com>
-COPYRIGHT [157], LICENSE-APACHE [5], LICENSE-MIT [74] 
+COPYRIGHT [157], LICENSE-APACHE [5], LICENSE-MIT [74]
 
 untrusted 0.9.0 ISC
 https://github.com/briansmith/untrusted
 Brian Smith <brian@briansmith.org>
-LICENSE.txt [158] 
+LICENSE.txt [158]
 
 url 2.5.9 MIT OR Apache-2.0
 https://github.com/servo/rust-url
 The rust-url developers
-LICENSE-APACHE [5], LICENSE-MIT [77] 
+LICENSE-APACHE [5], LICENSE-MIT [77]
 
 urlencoding 2.1.3 MIT
 https://github.com/kornelski/rust_urlencoding
 Kornel <kornel@geekhood.net>, Bertram Truong <b@bertramtruong.com>
-LICENSE [159] 
+LICENSE [159]
 
 utf8_iter 1.1.0 Apache-2.0 OR MIT
 https://github.com/hsivonen/utf8_iter
 Henri Sivonen <hsivonen@hsivonen.fi>
-COPYRIGHT [160], LICENSE-APACHE [9], LICENSE-MIT [161] 
+COPYRIGHT [160], LICENSE-APACHE [9], LICENSE-MIT [161]
 
 utf_types 1.0.0 Apache-2.0 OR MIT
 https://github.com/hsivonen/utf_types
 Henri Sivonen <hsivonen@hsivonen.fi>
-COPYRIGHT [162], LICENSE-APACHE [9], LICENSE-MIT [161] 
+COPYRIGHT [162], LICENSE-APACHE [9], LICENSE-MIT [161]
 
 uuid 1.30.0 Apache-2.0 OR MIT
 https://github.com/uuid-rs/uuid
 
-LICENSE-APACHE [5], LICENSE-MIT [163] 
+LICENSE-APACHE [5], LICENSE-MIT [163]
 
 version_check 0.9.5 MIT/Apache-2.0
 https://github.com/SergioBenitez/version_check
 Sergio Benitez <sb@sergio.bz>
-LICENSE-APACHE [5], LICENSE-MIT [164] 
+LICENSE-APACHE [5], LICENSE-MIT [164]
 
 wayland-backend 0.3.17 MIT
 https://github.com/smithay/wayland-rs
 Elinor Berger <elinor@safaradeg.net>
-LICENSE.txt [165] 
+LICENSE.txt [165]
 
 wayland-client 0.31.15 MIT
 https://github.com/smithay/wayland-rs
 Elinor Berger <elinor@safaradeg.net>
-LICENSE.txt [165] 
+LICENSE.txt [165]
 
 wayland-csd-frame 0.3.0 MIT
 https://github.com/rust-windowing/wayland-csd-frame
 Kirill Chibisov <contact@kchibisov.com>
-LICENSE [38] 
+LICENSE [38]
 
 wayland-cursor 0.31.14 MIT
 https://github.com/smithay/wayland-rs
 Elinor Berger <elinor@safaradeg.net>
-LICENSE.txt [165] 
+LICENSE.txt [165]
 
 wayland-protocols 0.32.13 MIT
 https://github.com/smithay/wayland-rs
 Elinor Berger <elinor@safaradeg.net>
-LICENSE.txt [165] 
+LICENSE.txt [165]
 
 wayland-protocols-experimental 20250721.0.1 MIT
 https://github.com/smithay/wayland-rs
 Elinor Berger <elinor@safaradeg.net>
-LICENSE.txt [165] 
+LICENSE.txt [165]
 
 wayland-protocols-misc 0.3.12 MIT
 https://github.com/smithay/wayland-rs
 Elinor Berger <elinor@safaradeg.net>
-LICENSE.txt [165] 
+LICENSE.txt [165]
 
 wayland-protocols-plasma 0.3.12 MIT
 https://github.com/smithay/wayland-rs
 Elinor Berger <elinor@safaradeg.net>
-LICENSE.txt [165] 
+LICENSE.txt [165]
 
 wayland-protocols-wlr 0.3.12 MIT
 https://github.com/smithay/wayland-rs
 Elinor Berger <elinor@safaradeg.net>
-LICENSE.txt [165] 
+LICENSE.txt [165]
 
 wayland-scanner 0.31.11 MIT
 https://github.com/smithay/wayland-rs
 Elinor Berger <elinor@safaradeg.net>
-LICENSE.txt [165] 
+LICENSE.txt [165]
 
 wayland-sys 0.31.11 MIT
 https://github.com/smithay/wayland-rs
 Elinor Berger <elinor@safaradeg.net>
-LICENSE.txt [165] 
+LICENSE.txt [165]
 
 web-time 1.1.0 MIT OR Apache-2.0
 https://github.com/daxpedda/web-time
 
-LICENSE-APACHE [166], LICENSE-MIT [167] 
+LICENSE-APACHE [166], LICENSE-MIT [167]
 
 webbrowser 1.2.8 MIT OR Apache-2.0
 https://github.com/amodm/webbrowser-rs
 Amod Malviya @amodm
-LICENSE-APACHE [168], LICENSE-MIT [169] 
+LICENSE-APACHE [168], LICENSE-MIT [169]
 
 weezl 0.1.12 MIT OR Apache-2.0
 https://github.com/image-rs/weezl
 The image-rs Developers
-LICENSE-APACHE [5], LICENSE-MIT [170] 
+LICENSE-APACHE [5], LICENSE-MIT [170]
 
 wgpu 25.0.2 MIT OR Apache-2.0
 https://github.com/gfx-rs/wgpu
 gfx-rs developers
-LICENSE.APACHE [1], LICENSE.MIT [171] 
+LICENSE.APACHE [1], LICENSE.MIT [171]
 
 wgpu-core 25.0.2 MIT OR Apache-2.0
 https://github.com/gfx-rs/wgpu
 gfx-rs developers
-LICENSE.APACHE [1], LICENSE.MIT [171] 
+LICENSE.APACHE [1], LICENSE.MIT [171]
 
 wgpu-core-deps-windows-linux-android 25.0.0 MIT OR Apache-2.0
 https://github.com/gfx-rs/wgpu
 gfx-rs developers
- 
+
 
 wgpu-hal 25.0.2 MIT OR Apache-2.0
 https://github.com/gfx-rs/wgpu
 gfx-rs developers
-LICENSE.APACHE [1], LICENSE.MIT [171] 
+LICENSE.APACHE [1], LICENSE.MIT [171]
 
 wgpu-types 25.0.0 MIT OR Apache-2.0
 https://github.com/gfx-rs/wgpu
 gfx-rs developers
-LICENSE.APACHE [172], LICENSE.MIT [173] 
+LICENSE.APACHE [172], LICENSE.MIT [173]
 
 winapi 0.3.9 MIT/Apache-2.0
 https://github.com/retep998/winapi-rs
 Peter Atashian <retep998@gmail.com>
-LICENSE-APACHE [33], LICENSE-MIT [174] 
+LICENSE-APACHE [33], LICENSE-MIT [174]
 
 winapi-util 0.1.11 Unlicense OR MIT
 https://github.com/BurntSushi/winapi-util
 Andrew Gallant <jamslam@gmail.com>
-COPYING [89], LICENSE-MIT [175] 
+COPYING [89], LICENSE-MIT [175]
 
 winapi-x86_64-pc-windows-gnu 0.4.0 MIT/Apache-2.0
 https://github.com/retep998/winapi-rs
 Peter Atashian <retep998@gmail.com>
- 
+
 
 windows-link 0.101.0 MIT OR Apache-2.0
 https://github.com/microsoft/windows-rs
 
-license-apache-2.0 [176], license-mit [177] 
+license-apache-2.0 [176], license-mit [177]
 
 windows-link 0.2.1 MIT OR Apache-2.0
 https://github.com/microsoft/windows-rs
 
-license-apache-2.0 [176], license-mit [177] 
+license-apache-2.0 [176], license-mit [177]
 
 windows-sys 0.101.0 MIT OR Apache-2.0
 https://github.com/microsoft/windows-rs
 
-license-apache-2.0 [176], license-mit [177] 
+license-apache-2.0 [176], license-mit [177]
 
 windows-sys 0.52.0 MIT OR Apache-2.0
 https://github.com/microsoft/windows-rs
 Microsoft
-license-apache-2.0 [176], license-mit [177] 
+license-apache-2.0 [176], license-mit [177]
 
 windows-sys 0.59.0 MIT OR Apache-2.0
 https://github.com/microsoft/windows-rs
 Microsoft
-license-apache-2.0 [176], license-mit [177] 
+license-apache-2.0 [176], license-mit [177]
 
 windows-sys 0.61.2 MIT OR Apache-2.0
 https://github.com/microsoft/windows-rs
 
-license-apache-2.0 [176], license-mit [177] 
+license-apache-2.0 [176], license-mit [177]
 
 windows-targets 0.52.6 MIT OR Apache-2.0
 https://github.com/microsoft/windows-rs
 Microsoft
-license-apache-2.0 [176], license-mit [177] 
+license-apache-2.0 [176], license-mit [177]
 
 windows_x86_64_gnu 0.52.6 MIT OR Apache-2.0
 https://github.com/microsoft/windows-rs
 Microsoft
-license-apache-2.0 [176], license-mit [177] 
+license-apache-2.0 [176], license-mit [177]
 
 winit 0.30.13 Apache-2.0
 https://github.com/rust-windowing/winit
 The winit contributors, Pierre Krieger <pierre.krieger1708@gmail.com>
-LICENSE [33] 
+LICENSE [33]
 
 winnow 1.0.5 MIT
 https://github.com/winnow-rs/winnow
 
-LICENSE-MIT [178] 
+LICENSE-MIT [178]
 
 writeable 0.6.4 Unicode-3.0
 https://github.com/unicode-org/icu4x
 The ICU4X Project Developers
-LICENSE [76] 
+LICENSE [76]
 
 x11-dl 2.21.0 MIT
 https://github.com/AltF02/x11-rs.git
 daggerbot <daggerbot@gmail.com>, Erle Pereira <erle@erlepereira.com>, AltF02 <contact@altf2.dev>
-LICENSE-MIT [4] 
+LICENSE-MIT [4]
 
 x11rb 0.13.2 MIT OR Apache-2.0
 https://github.com/psychon/x11rb
 Uli Schlachter <psychon@znc.in>, Eduardo Sánchez Muñoz <eduardosm-dev@e64.io>, notgull <jtnunley01@gmail.com>
-LICENSE-APACHE [9], LICENSE-MIT [179] 
+LICENSE-APACHE [9], LICENSE-MIT [179]
 
 x11rb-protocol 0.13.2 MIT OR Apache-2.0
 https://github.com/psychon/x11rb
 Uli Schlachter <psychon@znc.in>, Eduardo Sánchez Muñoz <eduardosm-dev@e64.io>, notgull <jtnunley01@gmail.com>
-LICENSE-APACHE [9], LICENSE-MIT [179] 
+LICENSE-APACHE [9], LICENSE-MIT [179]
 
 xcursor 0.3.12 MIT
 https://github.com/esposm03/xcursor-rs
 Samuele Esposito
-LICENSE [180] 
+LICENSE [180]
 
 xkbcommon-dl 0.4.2 MIT
 https://github.com/rust-windowing/xkbcommon-dl
 Francesca Frangipane <francesca@comfysoft.net>
-LICENSE [181] 
+LICENSE [181]
 
 xkeysym 0.2.1 MIT OR Apache-2.0 OR Zlib
 https://github.com/notgull/xkeysym
 John Nunley <jtnunley01@gmail.com>
-LICENSE-APACHE [182], LICENSE-MIT [183], LICENSE-ZLIB [184] 
+LICENSE-APACHE [182], LICENSE-MIT [183], LICENSE-ZLIB [184]
 
 xml-rs 0.8.29 MIT
 https://github.com/kornelski/xml-rs
 Vladimir Matveev <vmatveev@citrine.cc>
-LICENSE [185] 
+LICENSE [185]
 
 yasna 0.5.2 MIT OR Apache-2.0
 https://github.com/qnighy/yasna.rs
 Masaki Hara <ackie.h.gmai@gmail.com>
- 
+
 
 yoke 0.8.4 Unicode-3.0
 https://github.com/unicode-org/icu4x
 Manish Goregaokar <manishsmail@gmail.com>
-LICENSE [76] 
+LICENSE [76]
 
 yoke-derive 0.8.4 Unicode-3.0
 https://github.com/unicode-org/icu4x
 Manish Goregaokar <manishsmail@gmail.com>
-LICENSE [76] 
+LICENSE [76]
 
 zbus 5.19.0 MIT
 https://github.com/z-galaxy/zbus/
 Zeeshan Ali Khan <zeeshanak@gnome.org>
-LICENSE [186] 
+LICENSE [186]
 
 zbus_macros 5.19.0 MIT
 https://github.com/z-galaxy/zbus/
 Marc-André Lureau <marcandre.lureau@redhat.com>, Zeeshan Ali Khan <zeeshanak@gnome.org>
-LICENSE [186] 
+LICENSE [186]
 
 zbus_names 4.3.5 MIT
 https://github.com/z-galaxy/zbus/
 Zeeshan Ali Khan <zeeshanak@gnome.org>
-LICENSE [186] 
+LICENSE [186]
 
 zcheapstr 1.4.0 MIT
 https://github.com/z-galaxy/zcheapstr/
 Zeeshan Ali Khan <zeeshanak@gnome.org>
-LICENSE [187] 
+LICENSE [187]
 
 zerocopy 0.8.66 BSD-2-Clause OR Apache-2.0 OR MIT
 https://github.com/google/zerocopy
 
-LICENSE-APACHE [188], LICENSE-BSD [189], LICENSE-MIT [190] 
+LICENSE-APACHE [188], LICENSE-BSD [189], LICENSE-MIT [190]
 
 zerocopy-derive 0.8.66 BSD-2-Clause OR Apache-2.0 OR MIT
 https://github.com/google/zerocopy
 
-LICENSE-APACHE [188], LICENSE-BSD [189], LICENSE-MIT [190] 
+LICENSE-APACHE [188], LICENSE-BSD [189], LICENSE-MIT [190]
 
 zerofrom 0.1.8 Unicode-3.0
 https://github.com/unicode-org/icu4x
 The ICU4X Project Developers
-LICENSE [76] 
+LICENSE [76]
 
 zerofrom-derive 0.1.8 Unicode-3.0
 https://github.com/unicode-org/icu4x
 Manish Goregaokar <manishsmail@gmail.com>
-LICENSE [76] 
+LICENSE [76]
 
 zeroize 1.9.2 Apache-2.0 OR MIT
 https://github.com/RustCrypto/utils
 The RustCrypto Project Developers
-LICENSE-APACHE [9], LICENSE-MIT [191] 
+LICENSE-APACHE [9], LICENSE-MIT [191]
 
 zerotrie 0.2.5 Unicode-3.0
 https://github.com/unicode-org/icu4x
 The ICU4X Project Developers
-LICENSE [76] 
+LICENSE [76]
 
 zerovec 0.11.9 Unicode-3.0
 https://github.com/unicode-org/icu4x
 The ICU4X Project Developers
-LICENSE [76] 
+LICENSE [76]
 
 zerovec-derive 0.11.7 Unicode-3.0
 https://github.com/unicode-org/icu4x
 Manish Goregaokar <manishsmail@gmail.com>
-LICENSE [76] 
+LICENSE [76]
+
+zip 4.6.1 MIT
+https://github.com/zip-rs/zip2.git
+Mathijs van de Nes <git@mathijs.vd-nes.nl>, Marli Frost <marli@frost.red>, Ryan Levick <ryan.levick@gmail.com>, Chris Hennick <hennickc@amazon.com>
+LICENSE [192]
 
 zlib-rs 0.6.10 Zlib
 https://github.com/trifectatechfoundation/zlib-rs
 
-LICENSE [192] 
+LICENSE [193]
 
 zune-core 0.5.6 MIT OR Apache-2.0 OR Zlib
 https://github.com/etemesi254/zune-image
 
-LICENSE-APACHE [9], LICENSE-MIT [193], LICENSE-ZLIB [194] 
+LICENSE-APACHE [9], LICENSE-MIT [194], LICENSE-ZLIB [195]
 
 zune-jpeg 0.5.19 MIT OR Apache-2.0 OR Zlib
 https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg
 caleb <etemesicaleb@gmail.com>
-LICENSE-APACHE [9], LICENSE-MIT [193], LICENSE-ZLIB [194] 
+LICENSE-APACHE [9], LICENSE-MIT [194], LICENSE-ZLIB [195]
 
 zvariant 5.15.1 MIT
 https://github.com/z-galaxy/zbus/
 Zeeshan Ali Khan <zeeshanak@gnome.org>
-LICENSE [186] 
+LICENSE [186]
 
 zvariant_derive 5.15.1 MIT
 https://github.com/z-galaxy/zbus/
 Zeeshan Ali Khan <zeeshanak@gnome.org>
-LICENSE [186] 
+LICENSE [186]
 
 zvariant_utils 4.2.0 MIT
 https://github.com/z-galaxy/zbus/
 Zeeshan Ali Khan <zeeshanak@gnome.org>, turbocooler <turbocooler@cocaine.ninja>
-LICENSE [4] 
+LICENSE [4]
 
 
 [1]
@@ -13061,6 +13066,33 @@ DEALINGS IN THE SOFTWARE.
 
 
 [192]
+The MIT License (MIT)
+
+Copyright (c) 2014 Mathijs van de Nes
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Some files in the "tests/data" subdirectory of this repository are under other
+licences; see files named LICENSE.*.txt for details.
+
+
+[193]
 (C) 2024 Trifecta Tech Foundation 
 
 This software is provided 'as-is', without any express or implied
@@ -13082,7 +13114,7 @@ freely, subject to the following restrictions:
 3. This notice may not be removed or altered from any source distribution.
 
 
-[193]
+[194]
 MIT License
 
 Copyright (c) zune-image developers
@@ -13106,7 +13138,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-[194]
+[195]
 zlib License
 
 (C) zune-image developers

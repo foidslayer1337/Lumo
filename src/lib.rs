@@ -1,3 +1,4 @@
+pub mod folder;
 use base64::{engine::general_purpose::URL_SAFE_NO_PAD as B64, Engine};
 use rand::{rngs::OsRng, RngCore};
 use rustls::{pki_types::PrivatePkcs8KeyDer, ServerConfig, ServerConnection, StreamOwned};
@@ -5,7 +6,7 @@ use sha2::{Digest, Sha256};
 use std::{
     collections::VecDeque,
     fs::{self, File},
-    io::{self, Read, Write},
+    io::{self, Read, Seek, Write},
     net::{Ipv4Addr, Shutdown, SocketAddrV4, TcpListener, TcpStream},
     path::{Path, PathBuf},
     sync::{
@@ -31,6 +32,7 @@ pub struct Item {
     pub name: String,
     pub size: u64,
     path: PathBuf,
+    archive: Option<Arc<tempfile::TempPath>>,
     modified: Option<std::time::SystemTime>,
 }
 #[derive(Clone, Debug)]
@@ -40,6 +42,7 @@ pub struct Transfer {
     pub size: u64,
     pub done: u64,
     pub started: Instant,
+    pub offset: u64,
 }
 #[derive(Clone, Debug)]
 pub struct State {
@@ -85,6 +88,7 @@ impl State {
             size: metadata.len(),
             modified: metadata.modified().ok(),
             path,
+            archive: None,
         });
         self.next += 1;
         Ok(())
@@ -161,7 +165,15 @@ pub struct Hub {
     pin: String,
     ctl: Arc<Control>,
 }
+struct Partial {
+    id: [u8; 24],
+    name: String,
+    size: u64,
+    dir: PathBuf,
+    file: tempfile::NamedTempFile,
+}
 struct Control {
+    partial: Mutex<Option<Partial>>,
     stopped: AtomicBool,
     workers: AtomicUsize,
     socket: Mutex<Option<TcpStream>>,
@@ -186,6 +198,7 @@ impl Hub {
         );
         let state = Arc::new(Mutex::new(state));
         let ctl = Arc::new(Control {
+            partial: Mutex::new(None),
             stopped: AtomicBool::new(false),
             workers: AtomicUsize::new(0),
             socket: Mutex::new(None),
@@ -220,12 +233,18 @@ impl Hub {
             s.rotate()
         }
         format!(
-            "LUMO1|{}|{}|{}|{}",
+            "LUMO2|{}|{}|{}|{}",
             self.addr.ip(),
             self.addr.port(),
             self.pin,
             B64.encode(s.token)
         )
+    }
+    pub fn has_partial(&self) -> bool {
+        self.ctl.partial.lock().unwrap().is_some()
+    }
+    pub fn discard_partial(&self) {
+        self.ctl.partial.lock().unwrap().take();
     }
     pub fn disconnect(&self) {
         let socket = self.ctl.socket.lock().unwrap();
@@ -280,7 +299,7 @@ fn connect(sock: TcpStream, config: Arc<ServerConfig>, state: &Model, ctl: &Cont
         ch.sock.set_read_timeout(Some(IDLE))?;
         ch.write_all(b"OK")?;
         ch.flush()?;
-        serve(&mut ch, state)
+        serve(&mut ch, state, ctl)
     })();
     let mut slot = ctl.socket.lock().unwrap();
     *slot = None;
@@ -316,7 +335,7 @@ fn error(out: &mut impl Write, msg: &str) -> Result<()> {
     out.write_all(b"E")?;
     write_str(out, msg)
 }
-fn serve(ch: &mut Channel, state: &Model) -> Result<()> {
+fn serve(ch: &mut Channel, state: &Model, ctl: &Control) -> Result<()> {
     let mut buf = vec![0; BLOCK];
     loop {
         let mut op = [0];
@@ -332,8 +351,8 @@ fn serve(ch: &mut Channel, state: &Model) -> Result<()> {
                 }
                 ch.write_all(&out)?;
             }
-            b'G' => send(ch, state, &mut buf)?,
-            b'P' => receive(ch, state, &mut buf)?,
+            b'G' | b'D' => send(ch, state, &mut buf, op[0] == b'D')?,
+            b'P' | b'U' => receive(ch, state, &mut buf, ctl, op[0] == b'U')?,
             b'Q' => return Ok(()),
             _ => return Err(io::Error::other("Błędna operacja")),
         }
@@ -346,6 +365,7 @@ fn begin(s: &mut State, name: String, size: u64, sent: bool) {
         size,
         sent,
         started: Instant::now(),
+        offset: 0,
         done: 0,
     });
     s.notice = None;
@@ -359,15 +379,36 @@ fn finish(s: &mut State, stored: Option<String>) {
     s.history.push_front(transfer);
     s.history.truncate(50);
 }
+// Include the existing bytes in the end-to-end digest but never retransmit them.
+fn prefix(
+    reader: &mut impl Read,
+    buf: &mut [u8],
+    len: u64,
+    state: &Model,
+) -> Result<(Sha256, u64)> {
+    let mut hash = Sha256::new();
+    let mut remaining = len;
+    while remaining > 0 {
+        let n = remaining.min(buf.len() as u64) as usize;
+        reader.read_exact(&mut buf[..n])?;
+        hash.update(&buf[..n]);
+        remaining -= n as u64;
+    }
+    if let Some(t) = state.lock().unwrap().active.as_mut() {
+        t.offset = len;
+        t.done = len;
+        t.started = Instant::now();
+    }
+    Ok((hash, len))
+}
 fn stream(
+    (mut hash, mut done): (Sha256, u64),
     input: &mut impl Read,
     output: &mut impl Write,
     buf: &mut [u8],
     len: u64,
     state: &Model,
 ) -> Result<[u8; 32]> {
-    let mut hash = Sha256::new();
-    let mut done = 0;
     let mut last = Instant::now();
     while done < len {
         let n = (len - done).min(buf.len() as u64) as usize;
@@ -384,8 +425,9 @@ fn stream(
     }
     Ok(hash.finalize().into())
 }
-fn send(ch: &mut Channel, state: &Model, buf: &mut [u8]) -> Result<()> {
+fn send(ch: &mut Channel, state: &Model, buf: &mut [u8], resume: bool) -> Result<()> {
     let id = number(ch)?;
+    let offset = if resume { number(ch)? } else { 0 };
     let item = state
         .lock()
         .unwrap()
@@ -396,6 +438,9 @@ fn send(ch: &mut Channel, state: &Model, buf: &mut [u8]) -> Result<()> {
     let Some(item) = item else {
         return error(ch, "Plik usunięto z kolejki.");
     };
+    if offset > item.size {
+        return error(ch, "Nieprawidłowa długość części pliku.");
+    }
     let open = || -> Result<File> {
         if !fs::symlink_metadata(&item.path)?.is_file() {
             return Err(io::Error::other("Plik zmieniony"));
@@ -423,7 +468,9 @@ fn send(ch: &mut Channel, state: &Model, buf: &mut [u8]) -> Result<()> {
         begin(&mut s, item.name, item.size, true);
     }
     ch.write_all(b"O")?;
-    let hash = stream(&mut file, ch, buf, item.size, state)?;
+    ch.flush()?;
+    let start = prefix(&mut file, buf, offset, state)?;
+    let hash = stream(start, &mut file, ch, buf, item.size, state)?;
     ch.write_all(&hash)?;
     ch.flush()?;
     let mut ack = [0];
@@ -436,30 +483,86 @@ fn send(ch: &mut Channel, state: &Model, buf: &mut [u8]) -> Result<()> {
     finish(&mut s, None);
     Ok(())
 }
-fn receive(ch: &mut Channel, state: &Model, buf: &mut [u8]) -> Result<()> {
+fn receive(
+    ch: &mut Channel,
+    state: &Model,
+    buf: &mut [u8],
+    ctl: &Control,
+    resume: bool,
+) -> Result<()> {
+    let mut id = [0; 24];
+    if resume {
+        ch.read_exact(&mut id)?;
+    }
     let size = number(ch)?;
     let name = clean(&read_str(ch)?);
     if size > MAX_FILE {
         return error(ch, "Limit jednego pliku to 64 GiB.");
     }
     let dir = state.lock().unwrap().folder.clone();
-    let temp = fs::create_dir_all(&dir).and_then(|_| {
-        tempfile::Builder::new()
-            .prefix(".lumo-")
-            .suffix(".part")
-            .tempfile_in(&dir)
-    });
-    let Ok(mut temp) = temp else {
-        return error(ch, "Komputer nie może zapisać pliku w tym folderze.");
+    let previous = if resume {
+        ctl.partial
+            .lock()
+            .unwrap()
+            .take()
+            .filter(|p| p.id == id && p.size == size && p.name == name && p.dir == dir)
+    } else {
+        None
     };
+    let mut temp = if let Some(part) = previous {
+        part.file
+    } else {
+        let file = fs::create_dir_all(&dir).and_then(|_| {
+            tempfile::Builder::new()
+                .prefix(".lumo-")
+                .suffix(".part")
+                .tempfile_in(&dir)
+        });
+        let Ok(file) = file else {
+            return error(ch, "Nie można zapisać pliku w tym folderze.");
+        };
+        file
+    };
+    let offset = temp.as_file().metadata()?.len();
+    if offset > size {
+        return error(ch, "Usuń uszkodzony fragment i spróbuj ponownie.");
+    }
     begin(&mut state.lock().unwrap(), name.clone(), size, false);
-    ch.write_all(b"O")?;
-    ch.flush()?;
-    ch.sock.set_read_timeout(Some(Duration::from_secs(40)))?;
-    let hash = stream(ch, &mut temp, buf, size, state)?;
-    let mut expected = [0; 32];
-    ch.read_exact(&mut expected)?;
-    ch.sock.set_read_timeout(Some(IDLE))?;
+    let transfer = (|| -> Result<([u8; 32], [u8; 32])> {
+        ch.write_all(b"O")?;
+        if resume {
+            ch.write_all(&offset.to_be_bytes())?;
+        }
+        ch.flush()?;
+        temp.rewind()?;
+        let initial = prefix(&mut temp, buf, offset, state)?;
+        ch.sock.set_read_timeout(Some(if offset == 0 {
+            Duration::from_secs(40)
+        } else {
+            IDLE
+        }))?;
+        let hash = stream(initial, ch, &mut temp, buf, size, state)?;
+        let mut expected = [0; 32];
+        ch.read_exact(&mut expected)?;
+        ch.sock.set_read_timeout(Some(IDLE))?;
+        Ok((hash, expected))
+    })();
+    let (hash, expected) = match transfer {
+        Ok(v) => v,
+        Err(e) => {
+            // One interrupted upload per open listener, owned by a random client transfer ID.
+            if resume && temp.as_file().metadata()?.len() > 0 {
+                *ctl.partial.lock().unwrap() = Some(Partial {
+                    id,
+                    name,
+                    size,
+                    dir,
+                    file: temp,
+                });
+            }
+            return Err(e);
+        }
+    };
     if hash != expected {
         state.lock().unwrap().active = None;
         return error(ch, "Błąd sumy kontrolnej. Plik odrzucony.");
@@ -517,6 +620,14 @@ mod tests {
     #[test]
     fn truncation() {
         let s = Arc::new(Mutex::new(State::new(".".into())));
-        assert!(stream(&mut &b"a"[..], &mut vec![], &mut [0; 16], 2, &s).is_err());
+        assert!(stream(
+            (Sha256::new(), 0),
+            &mut &b"a"[..],
+            &mut vec![],
+            &mut [0; 16],
+            2,
+            &s
+        )
+        .is_err());
     }
 }

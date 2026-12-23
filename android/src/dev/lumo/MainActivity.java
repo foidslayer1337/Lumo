@@ -30,7 +30,7 @@ public final class MainActivity extends Activity {
       GREEN = 0xff88f3c6,
       VIOLET = 0xffb6a8ff,
       RED = 0xffffa69e;
-  private static final int CAMERA = 10, SCAN = 11, FILES = 12;
+  private static final int CAMERA = 10, SCAN = 11, FILES = 12, TREE = 13;
   private final ScheduledExecutorService io = Executors.newSingleThreadScheduledExecutor();
   private final Handler ui = new Handler(Looper.getMainLooper());
   private volatile Link session;
@@ -40,7 +40,53 @@ public final class MainActivity extends Activity {
   private final ArrayList<Uri> shared = new ArrayList<>();
   private TextView status, progressText;
   private ProgressBar bar;
-  private Button choose;
+  private Button choose, chooseTree;
+  private LinearLayout resumePanel;
+  private volatile Upload pendingUp;
+  private volatile Download pendingDown;
+  private long lastKeepAlive;
+  private volatile boolean destroyed;
+
+  private static final class Upload {
+    final String server, name;
+    final byte[] key = new byte[24];
+    final long length;
+    final Uri uri;
+    final File zip;
+
+    Upload(Link link, String name, long length, Uri uri, File zip) {
+      this.server = link.identity;
+      this.uri = uri;
+      this.name = name;
+      this.length = length;
+      this.zip = zip;
+      new java.security.SecureRandom().nextBytes(key);
+    }
+
+    void discard() {
+      if (zip != null) zip.delete();
+    }
+  }
+
+  private static final class Download {
+    final String server;
+    final Uri uri;
+    final Link.Entry entry;
+
+    Download(Link link, Uri uri, Link.Entry entry) {
+      this.server = link.identity;
+      this.uri = uri;
+      this.entry = entry;
+    }
+
+    boolean matches(Link link, Link.Entry other) {
+      return server.equals(link.identity)
+          && entry.id == other.id
+          && entry.size == other.size
+          && entry.name.equals(other.name);
+    }
+  }
+
   private String listKey = "";
   private List<Link.Entry> entries = Collections.emptyList();
   private final ArrayList<String> history = new ArrayList<>();
@@ -326,7 +372,7 @@ public final class MainActivity extends Activity {
 
   private void paste() {
     EditText t = new EditText(this);
-    t.setHint("LUMO1|…");
+    t.setHint("LUMO2|…");
     t.setSingleLine(true);
     t.setTextSize(15);
     t.setInputType(
@@ -361,6 +407,11 @@ public final class MainActivity extends Activity {
     if (result != RESULT_OK || data == null) return;
     if (code == SCAN) {
       connect(data.getStringExtra("code"));
+      return;
+    }
+    if (code == TREE && data.getData() != null && connected && !busy) {
+      Uri uri = data.getData();
+      run(link -> archive(link, uri));
       return;
     }
     if (code != FILES || !connected || busy) return;
@@ -405,6 +456,8 @@ public final class MainActivity extends Activity {
     header("●  Połączono", GREEN);
     label(body, "Twój komputer", 25, TEXT, 26, true);
     label(body, host + "   ·   TLS", 14, MUTED, 3, false);
+    resumePanel = block(body, 0);
+    refreshResume();
     LinearLayout panel = card(body, 18);
     label(panel, "Z telefonu", 18, TEXT, 0, true);
     choose =
@@ -421,6 +474,19 @@ public final class MainActivity extends Activity {
               i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
               startActivityForResult(i, FILES);
             });
+    chooseTree =
+        button(
+            panel,
+            "Wyślij folder jako ZIP",
+            SOFT,
+            10,
+            () -> {
+              try {
+                startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), TREE);
+              } catch (ActivityNotFoundException e) {
+                Toast.makeText(this, "Brak systemowego wyboru folderów.", Toast.LENGTH_LONG).show();
+              }
+            });
     progressText = label(panel, "", 14, MUTED, 10, false);
     bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
     bar.setMax(1000);
@@ -435,6 +501,45 @@ public final class MainActivity extends Activity {
     button(body, "Rozłącz", SOFT, 20, this::disconnect);
     log = block(body, 10);
     showHistory();
+  }
+
+  private void refreshResume() {
+    resumePanel.removeAllViews();
+    if (busy || session == null) return;
+    Upload up = pendingUp;
+    if (up != null && up.server.equals(session.identity)) {
+      LinearLayout box = card(resumePanel, 14);
+      label(box, "Przerwana wysyłka", 16, VIOLET, 0, true);
+      label(box, up.name + " · " + bytes(up.length), 14, TEXT, 4, false);
+      button(box, "Wznów wysyłkę", GREEN, 10, () -> run(link -> send(link, up)));
+      button(
+          box,
+          "Pomiń",
+          SOFT,
+          8,
+          () -> {
+            up.discard();
+            pendingUp = null;
+            refreshResume();
+          });
+    }
+    Download down = pendingDown;
+    if (down != null) {
+      LinearLayout box = card(resumePanel, 14);
+      label(box, "Przerwany odbiór", 16, VIOLET, 0, true);
+      label(box, down.entry.name, 14, TEXT, 4, false);
+      if (down.server.equals(session.identity))
+        button(box, "Wznów odbiór", GREEN, 10, () -> run(link -> download(link, down.entry)));
+      button(
+          box,
+          "Usuń fragment z telefonu",
+          SOFT,
+          8,
+          () -> {
+            discardDownload();
+            refreshResume();
+          });
+    }
   }
 
   private void disconnect() {
@@ -477,7 +582,13 @@ public final class MainActivity extends Activity {
         LinearLayout item = card(queue, 8);
         label(item, f.name, 16, TEXT, 0, true);
         label(item, bytes(f.size), 13, MUTED, 3, false);
-        if (!busy) button(item, "Odbierz", SOFT, 10, () -> run(link -> download(link, f)));
+        if (!busy)
+          button(
+              item,
+              pendingDown != null && pendingDown.matches(session, f) ? "Wznów" : "Odbierz",
+              SOFT,
+              10,
+              () -> run(link -> download(link, f)));
       }
     }
   }
@@ -527,6 +638,9 @@ public final class MainActivity extends Activity {
     Link link = session;
     if (busy || link == null || !connected) return;
     busy = true;
+    refreshResume();
+    chooseTree.setEnabled(false);
+    chooseTree.setAlpha(.5f);
     choose.setEnabled(false);
     choose.setAlpha(.5f);
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -550,6 +664,9 @@ public final class MainActivity extends Activity {
                 () -> {
                   if (link != session) return;
                   busy = false;
+                  refreshResume();
+                  chooseTree.setEnabled(true);
+                  chooseTree.setAlpha(1);
                   choose.setEnabled(true);
                   choose.setAlpha(1);
                   bar.setVisibility(View.GONE);
@@ -560,7 +677,8 @@ public final class MainActivity extends Activity {
           } catch (Exception e) {
             fail(
                 link,
-                "Transfer przerwany. Sprawdź połączenie oraz wolne miejsce i połącz się ponownie.");
+                "Transfer przerwany. Sprawdź wolne miejsce i zeskanuj nowy kod na tym samym"
+                    + " komputerze.");
           }
         });
   }
@@ -588,18 +706,114 @@ public final class MainActivity extends Activity {
         if (fd != null) size = fd.getLength();
       }
     }
-    final String display = name;
-    final long total = size;
-    update(link, display, 0, Math.max(0, size));
-    try (InputStream src = r.openInputStream(uri)) {
-      if (src == null) throw new IOException();
-      String stored = link.put(name, size, src, n -> update(link, display, n, total));
-      addRecent(link, "↑  Wysłano   ·   " + stored);
+    if (size < 0 || size > Link.LIMIT)
+      throw new Link.Rejected("Plik ma nieznany rozmiar lub przekracza 64 GiB.");
+    send(link, new Upload(link, name, size, uri, null));
+  }
+
+  private void archive(Link link, Uri tree) throws IOException {
+    File file = File.createTempFile("lumo-folder-", ".zip", getCacheDir());
+    try {
+      lastKeepAlive = System.nanoTime();
+      String name =
+          new FolderZip(
+                  getContentResolver(),
+                  tree,
+                  link,
+                  (count, bytes) -> {
+                    if (link != session || destroyed) throw new InterruptedIOException();
+                    if (System.nanoTime() - lastKeepAlive > 30000000000L) {
+                      link.list();
+                      lastKeepAlive = System.nanoTime();
+                    }
+                    ui.post(
+                        () -> {
+                          if (session == link)
+                            progressText.setText("Pakowanie folderu · " + bytes(bytes));
+                        });
+                  })
+              .create(file);
+      if (link != session || destroyed) throw new InterruptedIOException();
+      send(link, new Upload(link, name, file.length(), null, file));
+    } finally {
+      if (pendingUp == null || pendingUp.zip != file) file.delete();
     }
+  }
+
+  private void send(Link link, Upload next) throws IOException {
+    if (!next.server.equals(link.identity)) throw new IOException();
+    if (pendingUp != null && pendingUp != next) pendingUp.discard();
+    pendingUp = next;
+    update(link, next.name, 0, next.length);
+    try (InputStream src =
+        next.zip == null
+            ? getContentResolver().openInputStream(next.uri)
+            : new FileInputStream(next.zip)) {
+      if (src == null) throw new FileNotFoundException();
+      String stored =
+          link.put(
+              next.name, next.length, src, n -> update(link, next.name, n, next.length), next.key);
+      pendingUp = null;
+      next.discard();
+      addRecent(link, "↑  Wysłano   ·   " + stored);
+    } catch (Link.Rejected e) {
+      pendingUp = null;
+      next.discard();
+      throw e;
+    }
+  }
+
+  private void discardDownload() {
+    Download old = pendingDown;
+    pendingDown = null;
+    if (old != null)
+      try {
+        getContentResolver().delete(old.uri, null, null);
+      } catch (RuntimeException ignored) {
+      }
   }
 
   private void download(Link link, Link.Entry entry) throws IOException {
     ContentResolver r = getContentResolver();
+    if (pendingDown != null && (!link.modern || !pendingDown.matches(link, entry)))
+      discardDownload();
+    if (pendingDown == null) {
+      Uri uri = startPending(r, entry);
+      pendingDown = new Download(link, uri, entry);
+    }
+    Download item = pendingDown;
+    Uri uri = item.uri;
+    update(link, entry.name, 0, entry.size);
+    ParcelFileDescriptor fd = r.openFileDescriptor(uri, "rw");
+    if (fd == null) throw new IOException("Nie można otworzyć pliku.");
+    try (FileOutputStream dst = new ParcelFileDescriptor.AutoCloseOutputStream(fd)) {
+      long length = dst.getChannel().size();
+      if (length < 0 || length > entry.size) throw new Link.BadDigest();
+      dst.getChannel().position(length);
+      try (InputStream prefix = length == 0 ? null : r.openInputStream(uri)) {
+        link.get(
+            entry,
+            dst,
+            n -> update(link, entry.name, n, entry.size),
+            () -> {
+              dst.getFD().sync();
+              dst.close();
+              ContentValues published = new ContentValues();
+              published.put(MediaStore.Downloads.IS_PENDING, 0);
+              if (r.update(uri, published, null, null) != 1) throw new IOException();
+              pendingDown = null;
+            },
+            prefix,
+            length);
+      }
+      addRecent(link, "↓  Odebrano   ·   " + entry.name);
+    } catch (Link.BadDigest | Link.Rejected | FileNotFoundException e) {
+      discardDownload();
+      throw e;
+    }
+  }
+
+  private Uri startPending(ContentResolver r, Link.Entry entry) throws IOException {
     ContentValues v = new ContentValues();
     v.put(MediaStore.Downloads.DISPLAY_NAME, entry.name);
     String ext = entry.name.substring(entry.name.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT);
@@ -609,25 +823,7 @@ public final class MainActivity extends Activity {
     v.put(MediaStore.Downloads.IS_PENDING, 1);
     Uri uri = r.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
     if (uri == null) throw new IOException();
-    boolean[] saved = {false};
-    update(link, entry.name, 0, entry.size);
-    try (OutputStream dst = r.openOutputStream(uri, "w")) {
-      if (dst == null) throw new IOException();
-      link.get(
-          entry,
-          dst,
-          n -> update(link, entry.name, n, entry.size),
-          () -> {
-            dst.close();
-            v.clear();
-            v.put(MediaStore.Downloads.IS_PENDING, 0);
-            if (r.update(uri, v, null, null) != 1) throw new IOException();
-            saved[0] = true;
-          });
-      addRecent(link, "↓  Odebrano   ·   " + entry.name);
-    } finally {
-      if (!saved[0]) r.delete(uri, null, null);
-    }
+    return uri;
   }
 
   @Override
@@ -647,7 +843,13 @@ public final class MainActivity extends Activity {
     Link old = session;
     session = null;
     if (old != null) new Thread(old::close).start();
-    io.shutdownNow();
+    destroyed = true;
+    io.execute(
+        () -> {
+          discardDownload();
+          if (pendingUp != null) pendingUp.discard();
+        });
+    io.shutdown();
     ui.removeCallbacksAndMessages(null);
     super.onDestroy();
   }

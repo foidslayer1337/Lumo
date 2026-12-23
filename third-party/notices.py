@@ -30,6 +30,6 @@ with (root / "third-party" / "Rust-notices.txt").open("w", encoding="utf-8") as 
                     continue
                 section = texts.setdefault(data,len(texts)+1)
                 found.append(f"{f.name} [{section}]")
-        print(", ".join(found), "\n", file=out)
+        print(", ".join(found) + "\n", file=out)
     for data, number in texts.items():
         print(f"\n[{number}]\n{data}\n",file=out)

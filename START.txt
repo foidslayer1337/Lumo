@@ -1,4 +1,4 @@
-LUMO 0.1.0   /   Wersja testowa
+LUMO 0.2.0   /   Wersja testowa
 
 1. Na Windowsie wypakuj ZIP i uruchom Lumo.exe. Na Linuksie rozpakuj
    archiwum, wejdź do katalogu Lumo i uruchom ./lumo. Aplikacja używa
@@ -34,8 +34,21 @@ LUMO 0.1.0   /   Wersja testowa
    „Wybierz pliki”. Na telefonie kliknij „Odbierz” lub „Odbierz wszystkie”.
    Pliki znajdziesz w Pobrane / Lumo.
 
-5. Pozostaw aplikacje otwarte aż do zakończenia transferu. „Rozłącz”
-   przerywa bieżące połączenie. Po przerwaniu wyślij plik od początku.
+5. Możesz również przesłać cały folder. Na PC przeciągnij katalog
+   do okna albo kliknij „Folder”. Na telefonie użyj „Wyślij folder jako ZIP”.
+   Na urządzeniu wysyłającym musi być miejsce na tymczasowe archiwum.
+   Folder trafi do odbiorcy jako ZIP. Archiwum może zawierać ukryte pliki.
+
+6. Po utracie połączenia zostaw aplikacje otwarte i zachowaj wybrany
+   adres PC. Ponownie zeskanuj QR. Na telefonie użyj „Wznów wysyłkę”
+   albo „Wznów odbiór”. Można wznowić jeden plik w każdym kierunku.
+   Zmiana adresu, zamknięcie aplikacji albo nowy plik wysyłany w tym
+   samym kierunku może usunąć możliwość wznowienia. Zaktualizuj Lumo
+   na obu urządzeniach. Po przerwaniu serii wybierz ponownie pozostałe pliki.
+
+7. „Rozłącz” kończy połączenie. Aby zwolnić miejsce po przerwanym
+   transferze, wybierz „Usuń przerwany zapis” na komputerze lub
+   „Usuń fragment z telefonu” na Androidzie.
    W kolejce na PC mogą pozostać nieodebrane pliki. Wyczyść ją przed
    połączeniem innego telefonu.
 

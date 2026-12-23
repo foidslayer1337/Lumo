@@ -24,7 +24,25 @@ public class ScreenPair {
       Link.Entry e = link.list().get(0);
       ByteArrayOutputStream data = new ByteArrayOutputStream();
       link.get(e, data, n -> {}, () -> {});
-      byte[] expected = java.nio.file.Files.readAllBytes(java.nio.file.Path.of(args[1]));
+      var source = java.nio.file.Path.of(args[1]);
+      byte[] expected;
+      if (java.nio.file.Files.isDirectory(source)) {
+        if (!e.name.equals("Podróż.zip")) throw new AssertionError(e.name);
+        expected = java.nio.file.Files.readAllBytes(source.resolve("zdjęcia/plik.bin"));
+        boolean empty = false, found = false;
+        try (var zip =
+            new java.util.zip.ZipInputStream(new ByteArrayInputStream(data.toByteArray()))) {
+          data.reset();
+          for (var row = zip.getNextEntry(); row != null; row = zip.getNextEntry()) {
+            if (row.getName().equals("Podróż/pusty/") && row.isDirectory()) empty = true;
+            if (row.getName().equals("Podróż/zdjęcia/plik.bin")) {
+              zip.transferTo(data);
+              found = true;
+            }
+          }
+        }
+        if (!empty || !found) throw new AssertionError("Missing folder entries");
+      } else expected = java.nio.file.Files.readAllBytes(source);
       if (!Arrays.equals(data.toByteArray(), expected)) throw new AssertionError();
       link.put("Odebrano.bin", expected.length, new ByteArrayInputStream(expected), n -> {});
       System.out.println("OK: bidirectional UI session");

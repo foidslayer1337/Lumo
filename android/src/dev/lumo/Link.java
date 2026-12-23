@@ -16,7 +16,9 @@ public final class Link implements Closeable {
   private final Socket raw = new Socket(Proxy.NO_PROXY);
   private DataInputStream in;
   private DataOutputStream out;
-  String address;
+  String address, identity;
+  boolean modern;
+  long resumedFrom;
 
   interface Progress {
     void report(long bytes);
@@ -74,7 +76,7 @@ public final class Link implements Closeable {
   static String[] parse(String ticket) throws IOException {
     String[] parts = ticket.trim().split("\\|", -1);
     if (parts.length != 5
-        || !"LUMO1".equals(parts[0])
+        || !("LUMO1".equals(parts[0]) || "LUMO2".equals(parts[0]))
         || !parts[1].matches("([0-9]{1,3}\\.){3}[0-9]{1,3}")
         || !parts[2].matches("[0-9]{1,5}")
         || !parts[3].matches("[A-Za-z0-9_-]{43}")
@@ -102,6 +104,8 @@ public final class Link implements Closeable {
   void open(String ticket, String model) throws IOException, GeneralSecurityException {
     String[] parts = parse(ticket);
     address = parts[1];
+    identity = parts[3];
+    modern = "LUMO2".equals(parts[0]);
     int port = Integer.parseInt(parts[2]);
     byte[] pin = Base64.getUrlDecoder().decode(parts[3]);
     byte[] secret = Base64.getUrlDecoder().decode(parts[4]);
@@ -118,7 +122,7 @@ public final class Link implements Closeable {
     writeString(model);
     out.flush();
     if (in.readUnsignedShort() != 0x4f4b) throw new IOException("Sesja wygasła");
-    tls.setSoTimeout(45000);
+    tls.setSoTimeout(240000);
   }
 
   private void writeString(String name) throws IOException {
@@ -170,10 +174,26 @@ public final class Link implements Closeable {
     return queue;
   }
 
-  private byte[] copy(InputStream src, OutputStream dst, long size, Progress progress)
+  private byte[] copy(
+      InputStream src,
+      OutputStream dst,
+      long size,
+      Progress progress,
+      InputStream prefix,
+      long offset)
       throws IOException {
     MessageDigest hash = sha256();
     long copied = 0, last = System.nanoTime();
+    if (offset < 0 || offset > size) throw new IOException("Nieprawidłowa długość fragmentu");
+    resumedFrom = offset;
+    while (copied < offset) {
+      int n = prefix.read(buffer, 0, (int) Math.min(buffer.length, offset - copied));
+      if (n < 0) throw new EOFException();
+      hash.update(buffer, 0, n);
+      copied += n;
+    }
+    if (offset > 0) progress.report(offset);
+
     while (copied < size) {
       int n = src.read(buffer, 0, (int) Math.min(buffer.length, size - copied));
       if (n < 0) throw new EOFException();
@@ -191,14 +211,23 @@ public final class Link implements Closeable {
   }
 
   String put(String name, long size, InputStream src, Progress progress) throws IOException {
+    return put(name, size, src, progress, null);
+  }
+
+  String put(String name, long size, InputStream src, Progress progress, byte[] id)
+      throws IOException {
+    if (id != null && id.length != 24) throw new IllegalArgumentException();
+    boolean resume = modern && id != null;
     if (size < 0 || size > LIMIT)
       throw new Rejected("Plik ma nieznany rozmiar lub przekracza 64 GiB.");
-    out.writeByte('P');
+    out.writeByte(resume ? 'U' : 'P');
+    if (resume) out.write(id);
     out.writeLong(size);
     writeString(name);
     out.flush();
     status();
-    byte[] hash = copy(src, out, size, progress);
+    long offset = resume ? in.readLong() : 0;
+    byte[] hash = copy(src, out, size, progress, src, offset);
     if (src.read() != -1) throw new IOException("Rozmiar pliku uległ zmianie");
     out.write(hash);
     out.flush();
@@ -207,14 +236,34 @@ public final class Link implements Closeable {
   }
 
   void get(Entry entry, OutputStream dest, Progress progress, Publish publish) throws IOException {
-    out.writeByte('G');
+    get(entry, dest, progress, publish, null, 0);
+  }
+
+  static final class BadDigest extends IOException {
+    BadDigest() {
+      super("Błąd sumy kontrolnej");
+    }
+  }
+
+  void get(
+      Entry entry,
+      OutputStream dest,
+      Progress progress,
+      Publish publish,
+      InputStream prefix,
+      long offset)
+      throws IOException {
+    if (offset < 0 || offset > entry.size || (offset > 0 && (!modern || prefix == null)))
+      throw new IOException("Nieprawidłowy fragment");
+    out.writeByte(offset > 0 ? 'D' : 'G');
     out.writeLong(entry.id);
+    if (offset > 0) out.writeLong(offset);
     out.flush();
     status();
-    byte[] hash = copy(in, dest, entry.size, progress);
+    byte[] hash = copy(in, dest, entry.size, progress, prefix, offset);
     byte[] expected = new byte[32];
     in.readFully(expected);
-    if (!MessageDigest.isEqual(hash, expected)) throw new IOException("Błąd sumy kontrolnej");
+    if (!MessageDigest.isEqual(hash, expected)) throw new BadDigest();
     dest.flush();
     publish.complete();
     out.writeByte('O');

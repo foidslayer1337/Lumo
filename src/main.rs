@@ -259,6 +259,8 @@ struct Desktop {
     last_refresh: Instant,
     toast: Option<(String, Instant)>,
     picker: Option<mpsc::Receiver<Picked>>,
+    packing: Option<mpsc::Receiver<std::io::Result<lumo::folder::Archive>>>,
+    folders: std::collections::VecDeque<PathBuf>,
     last_count: usize,
 }
 impl Desktop {
@@ -313,6 +315,8 @@ impl Desktop {
             last_refresh: Instant::now(),
             toast: None,
             picker: None,
+            packing: None,
+            folders: Default::default(),
             last_count: 0,
         };
         app.refresh(true);
@@ -355,6 +359,7 @@ impl Desktop {
             match Hub::start(addr, self.offline.clone()) {
                 Ok(h) => {
                     h.disconnect();
+                    self.offline.queue.clear();
                     self.hub = Some(h);
                 }
                 Err(e) => self.info(format!("Nie można otworzyć portu. {e}")),
@@ -388,7 +393,7 @@ impl Desktop {
             }
         }
     }
-    fn pick(&mut self, folder: bool) {
+    fn pick(&mut self, folder: bool, archive: bool) {
         if self.picker.is_some() {
             return;
         }
@@ -396,7 +401,9 @@ impl Desktop {
         self.picker = Some(rx);
         thread::spawn(move || {
             let d = rfd::FileDialog::new();
-            let result = if folder {
+            let result = if archive {
+                Picked::Files(d.pick_folder().into_iter().collect())
+            } else if folder {
                 Picked::Folder(d.pick_folder())
             } else {
                 Picked::Files(d.pick_files().unwrap_or_default())
@@ -406,6 +413,14 @@ impl Desktop {
     }
     fn add(&mut self, paths: Vec<PathBuf>) {
         for path in paths {
+            if path.is_dir() {
+                if self.folders.len() < 100 {
+                    self.folders.push_back(path);
+                } else {
+                    self.info("Limit to 100 folderów.");
+                }
+                continue;
+            }
             if let Err(e) = self.edit(|s| s.add(path)) {
                 self.info(e.to_string())
             } else {
@@ -414,6 +429,31 @@ impl Desktop {
         }
     }
     fn poll(&mut self, ctx: &Context) {
+        if let Some(rx) = &self.packing {
+            match rx.try_recv() {
+                Ok(result) => {
+                    self.packing = None;
+                    match result.and_then(|archive| self.edit(|s| s.enqueue_archive(archive))) {
+                        Ok(()) => self.history = false,
+                        Err(e) => self.info(format!("Pakowanie nieudane. {e}")),
+                    }
+                }
+                Err(mpsc::TryRecvError::Disconnected) => {
+                    self.packing = None;
+                    self.info("Pakowanie przerwane.");
+                }
+                Err(mpsc::TryRecvError::Empty) => {}
+            }
+        }
+        if self.packing.is_none() {
+            if let Some(folder) = self.folders.pop_front() {
+                let (tx, rx) = mpsc::channel();
+                self.packing = Some(rx);
+                thread::spawn(move || {
+                    let _ = tx.send(lumo::folder::pack(&folder));
+                });
+            }
+        }
         if let Some(rx) = &self.picker {
             match rx.try_recv() {
                 Ok(pick) => {
@@ -757,7 +797,9 @@ impl Desktop {
         mid(
             &p,
             pos2(cx, y + 164.),
-            if s.peer.is_some() {
+            if self.packing.is_some() {
+                "Pakuję folder do ZIP…"
+            } else if s.peer.is_some() {
                 "Na telefonie wybierz „Odbierz”."
             } else {
                 "Odbierzesz je na telefonie po połączeniu."
@@ -766,9 +808,17 @@ impl Desktop {
             DIM,
             false,
         );
-        let btn = rect(cx - 96., y + 193., 192., 48.);
+        let btn = rect(cx - 164., y + 193., 192., 48.);
+        let folder = rect(cx + 40., y + 193., 124., 48.);
+        if button(ui, folder, "folder-zip", "    Folder", SOFT, TXT)
+            .on_hover_text("Zapakuj cały folder do ZIP")
+            .clicked()
+        {
+            self.pick(false, true);
+        }
+        folder_icon(&p, folder.left_center() + vec2(28., 0.), LILAC);
         if button(ui, btn, "send", "    Wybierz pliki", MINT, BG).clicked() {
-            self.pick(false)
+            self.pick(false, false)
         }
         stroke(
             &p,
@@ -852,8 +902,9 @@ impl Desktop {
                 true,
             );
             let ratio = t.done as f32 / t.size.max(1) as f32;
-            let speed =
-                t.done as f64 / (1024. * 1024.) / t.started.elapsed().as_secs_f64().max(0.01);
+            let speed = t.done.saturating_sub(t.offset) as f64
+                / (1024. * 1024.)
+                / t.started.elapsed().as_secs_f64().max(0.01);
             p.text(
                 pos2(r.right() - 24., top + 17.),
                 Align2::RIGHT_CENTER,
@@ -1034,6 +1085,19 @@ impl eframe::App for Desktop {
                 let left = (width * 0.35).clamp(316., 375.);
                 self.connect_panel(ui, rect(x, y, left, height), &s);
                 self.right(ui, rect(x + left + 20., y, width - left - 20., height), &s);
+                if let Some(h) = &self.hub {
+                    if h.has_partial() {
+                        let bar = rect(x + width - tw - 214., y - 61., 200., 36.);
+                        if button(ui, bar, "discard", "Usuń przerwany zapis", SOFT, RED)
+                            .on_hover_text(
+                                "Zwolnij miejsce na dysku. Wznowienie nie będzie już możliwe.",
+                            )
+                            .clicked()
+                        {
+                            h.discard_partial();
+                        }
+                    }
+                }
                 let row = y + height + 40.;
                 folder_icon(&p, pos2(x + 13., row), DIM);
                 txt(&p, pos2(x + 36., row), "Zapisuj w", 14., DIM, false);
@@ -1068,7 +1132,7 @@ impl eframe::App for Desktop {
                 .clicked()
                 {
                     if s.active.is_none() {
-                        self.pick(true)
+                        self.pick(true, false)
                     } else {
                         self.info("Poczekaj do zakończenia transferu.")
                     }
