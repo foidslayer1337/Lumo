@@ -1,0 +1,56 @@
+LUMO 0.1.0   /   Wersja testowa
+
+1. Na Windowsie wypakuj ZIP i uruchom Lumo.exe. Na Linuksie rozpakuj
+   archiwum, wejdź do katalogu Lumo i uruchom ./lumo. Aplikacja używa
+   systemowego okna wyboru plików. Pliki można też przeciągać do okna.
+
+2. Na telefonie z Androidem 10 lub nowszym zainstaluj APK Lumo i otwórz
+   aplikację. Wybierz na komputerze sposób połączenia.
+
+   Wi-Fi
+   Podłącz urządzenia do tej samej sieci lokalnej. Komputer może być
+   podłączony przewodem Ethernet do tego samego routera. Jeśli PC ma
+   kilka adresów IP, wybierz adres dostępny z telefonu.
+
+   USB
+   Na PC wybierz USB, podłącz telefon kablem do transmisji danych
+   i w ustawieniach telefonu włącz tethering USB (udostępnianie przez USB).
+   Sprawdź adres połączenia, które pojawiło się na dole lewego panelu.
+   Jeśli tethering był włączony wcześniej, wybierz ręcznie właściwy adres.
+   Sam tryb MTP lub ładowanie nie wystarcza. Debugowanie USB jest zbędne.
+   Pliki idą lokalnie. Pamiętaj, że przez tethering inne programy na PC
+   mogą jednocześnie korzystać z internetu mobilnego telefonu.
+
+3. W Lumo na telefonie wybierz „Skanuj kod QR”. Skieruj aparat na kod
+   w oknie Lumo na PC. Kod jest jednorazowy i zmienia się po 5 minutach.
+   Możesz też skopiować kod połączenia i wkleić go w aplikacji na telefonie.
+   Traktuj go jak hasło. Nie udostępniaj kodu ani zrzutu ekranu z aktywnym QR.
+
+4. Z telefonu na komputer wybierz „Wybierz pliki”. Możesz też udostępnić
+   zdjęcia z galerii do Lumo i po połączeniu potwierdzić wysyłkę.
+   Miejsce zapisu widać na dole okna PC. „Zmień” wybiera inny folder.
+
+   Z komputera na telefon przeciągnij pliki do okna Lumo lub kliknij
+   „Wybierz pliki”. Na telefonie kliknij „Odbierz” lub „Odbierz wszystkie”.
+   Pliki znajdziesz w Pobrane / Lumo.
+
+5. Pozostaw aplikacje otwarte aż do zakończenia transferu. „Rozłącz”
+   przerywa bieżące połączenie. Po przerwaniu wyślij plik od początku.
+   W kolejce na PC mogą pozostać nieodebrane pliki. Wyczyść ją przed
+   połączeniem innego telefonu.
+
+Jeżeli nie działa
+
+• Sprawdź adres na PC. Wybierz adres karty połączonej z telefonem.
+  Wirtualne karty sieciowe, VPN lub sieć gościnna mogą utrudniać połączenie.
+• Dopuść ruch do Lumo w zaporze tylko dla zaufanej sieci lokalnej.
+  Domyślny port TCP to 43821. Przy zajętym porcie Lumo używa innego.
+  Nie przekierowuj portów na routerze.
+• Aplikacja obsługuje zwykłe pliki do 64 GiB każdy, jeden telefon
+  jednocześnie i lokalny IPv4. Wybierz pliki dostępne na urządzeniu
+  o znanym rozmiarze. Sprawdź wolne miejsce po obu stronach.
+
+Wersja dla Windows x64 jest bez podpisu wydawcy. Linux x86_64 wymaga
+glibc 2.39 lub nowszej, OpenGL i środowiska graficznego. APK ma podpis
+testowy. Wersja podpisana innym kluczem może wymagać odinstalowania
+starej aplikacji przed instalacją.

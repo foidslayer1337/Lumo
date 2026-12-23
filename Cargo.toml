@@ -1,0 +1,34 @@
+[package]
+name = "lumo"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+default-run = "lumo"
+
+[dependencies]
+eframe = { version = "0.32.3", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+rfd = "0.15"
+dirs = "6"
+if-addrs = "0.14"
+qrcode = {version = "0.14", default-features = false}
+rustls = {version = "0.23", default-features = false, features = ["std", "ring", "tls12"]}
+rcgen = "0.13"
+sha2 = "0.10"
+rand = "0.8"
+tempfile = "3.20"
+base64 = "0.22"
+png = "0.17"
+
+[profile.release]
+opt-level = 3
+strip = "symbols"
+codegen-units = 8
+
+[features]
+harness = []
+
+[[example]]
+name = "loopback"
+path = "examples/loopback.rs"
+required-features = ["harness"]
+
