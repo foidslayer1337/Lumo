@@ -290,6 +290,10 @@ public final class MainActivity extends Activity {
   }
 
   private void home(String message) {
+    home(message, null);
+  }
+
+  private void home(String message, String retryCode) {
     connected = false;
     busy = false;
     listKey = "";
@@ -330,24 +334,34 @@ public final class MainActivity extends Activity {
             c.drawLine(-19, 0, 19, 0, p);
           }
         };
-    hero.addView(art, -1, dp(158));
+    if (message.isEmpty()) hero.addView(art, -1, dp(158));
     label(hero, "Połącz z komputerem", 23, TEXT, 8, true).setGravity(Gravity.CENTER);
     label(
             hero,
-            "Otwórz Lumo na komputerze i zeskanuj kod widoczny w aplikacji.",
+            message.isEmpty()
+                ? "Zeskanuj kod z Lumo na PC. Komputer może być połączony z routerem kablem"
+                      + " Ethernet."
+                : message,
             15,
-            MUTED,
+            message.isEmpty() ? MUTED : RED,
             8,
             false)
         .setGravity(Gravity.CENTER);
-    button(hero, "Skanuj kod QR", GREEN, 22, this::scan);
+    if (retryCode != null) button(hero, "Spróbuj ponownie", GREEN, 20, () -> connect(retryCode));
+    button(hero, "Skanuj kod QR", retryCode == null ? GREEN : SOFT, 14, this::scan);
     TextView paste = label(hero, "Wklej kod połączenia", 14, VIOLET, 16, true);
     paste.setGravity(Gravity.CENTER);
     paste.setOnClickListener(v -> paste());
-    if (!message.isEmpty()) label(body, message, 15, RED, 15, false);
     label(body, "Jak chcesz się połączyć?", 19, TEXT, 26, true);
-    label(body, "Wi-Fi", 16, GREEN, 16, true);
-    label(body, "Podłącz oba urządzenia do tej samej sieci lokalnej.", 15, MUTED, 4, false);
+    label(body, "Wi-Fi / Ethernet", 16, GREEN, 16, true);
+    label(
+        body,
+        "Połącz telefon z Wi-Fi tego samego routera co komputer. Na PC wybierz „Wi-Fi / Ethernet”.",
+        15,
+        MUTED,
+        4,
+        false);
+    button(body, "Ustawienia Wi-Fi", SOFT, 12, () -> openSettings(Settings.ACTION_WIFI_SETTINGS));
     label(body, "Kabel USB", 16, VIOLET, 16, true);
     label(
         body,
@@ -357,17 +371,15 @@ public final class MainActivity extends Activity {
         4,
         false);
     button(
-        body,
-        "Ustawienia sieci",
-        SOFT,
-        14,
-        () -> {
-          try {
-            startActivity(new Intent(Settings.ACTION_WIRELESS_SETTINGS));
-          } catch (ActivityNotFoundException e) {
-            startActivity(new Intent(Settings.ACTION_SETTINGS));
-          }
-        });
+        body, "Ustawienia sieci", SOFT, 12, () -> openSettings(Settings.ACTION_WIRELESS_SETTINGS));
+  }
+
+  private void openSettings(String action) {
+    try {
+      startActivity(new Intent(action));
+    } catch (ActivityNotFoundException e) {
+      startActivity(new Intent(Settings.ACTION_SETTINGS));
+    }
   }
 
   private void paste() {
@@ -443,10 +455,13 @@ public final class MainActivity extends Activity {
                   if (session == link) online(link.address);
                 });
           } catch (Exception e) {
-            fail(
-                link,
-                "Brak połączenia. Sprawdź adres, sieć i zaporę na PC, a potem zeskanuj aktualny"
-                    + " kod.");
+            String problem = link.connectionProblem();
+            String retry = link.canRetry() ? code : null;
+            link.close();
+            ui.post(
+                () -> {
+                  if (session == link) home(problem, retry);
+                });
           }
         });
   }

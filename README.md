@@ -1,10 +1,25 @@
-# Lumo 0.2.0
+# Lumo 0.2.1
 
 Lokalne przesyłanie plików między komputerem i Androidem. Klient na PC jest napisany w Ruście z interfejsem egui i rendererem OpenGL. Aplikacja Android korzysta z Javy, systemowego wyboru dokumentów, MediaStore i lokalnego dekodera QR ZXing. Instrukcja użytkownika znajduje się w [START.txt](START.txt).
 
 ![Lumo na Linuksie z archiwum folderu w kolejce](docs/desktop.png)
 
-## Co nowego w 0.2.0
+## Telefon na Wi-Fi, komputer na kablu
+
+1. Podłącz komputer przewodem Ethernet do routera. Połącz telefon z główną siecią Wi-Fi tego routera. Karta Wi-Fi w komputerze i kabel USB są zbędne.
+2. Otwórz Lumo na PC i zostaw wybrany tryb **Wi-Fi / Ethernet**. Pod kodem QR widać adres i kartę sieciową.
+3. Na telefonie stuknij **Skanuj kod QR**, zeskanuj kod z własnego komputera i wybierz **Wybierz pliki**. Miejsce zapisu widać u dołu okna na PC. Aby wysłać coś z komputera na telefon, przeciągnij plik do okna i odbierz go na telefonie.
+
+## Zmiany w 0.2.1
+
+- Po uruchomieniu Lumo najpierw szuka aktywnego Ethernetu z prywatnym adresem IPv4. Jeśli ten adres pojawi się chwilę później, aplikacja może przełączyć się na niego przed sparowaniem. Identyfikuje karty po nazwach systemowych. Rozpoznane karty wirtualne nie są automatycznie wybierane w trybie Wi-Fi / Ethernet.
+- Jeżeli adres jest błędny, kliknij listę pod kodem QR i wybierz właściwą kartę. Wybór ręczny lub adres użyty do sparowania pozostaje w tej sesji do zmiany trybu, utraty adresu lub ponownego wyboru automatycznego. Po zmianie adresu zeskanuj nowy kod.
+- Android ma skrót do ustawień Wi-Fi. Jeśli połączenie z adresem PC nie doszło do skutku, możesz poprawić sieć i wybrać **Spróbuj ponownie**, dopóki kod jest aktualny. Po błędzie uwierzytelniania zeskanuj aktualny kod.
+- W sieci gościnnej router może blokować dostęp do komputerów na kablu. Sprawdź również, czy zapora komputera dopuszcza Lumo w zaufanej sieci domowej. Oba urządzenia muszą móc komunikować się lokalnie po IPv4.
+
+Wersja 0.2.1 zachowuje zgodność z protokołem 0.2.0.
+
+## Foldery i wznawianie od 0.2.0
 
 - **Całe foldery.** Na komputerze przeciągnij katalog do okna lub użyj przycisku „Folder”. Na telefonie wybierz „Wyślij folder jako ZIP”. Archiwum zawiera katalog nadrzędny, pliki i puste podkatalogi. Zapisujesz jeden ZIP i sam decydujesz, gdzie go rozpakować.
 - **Wznawianie w obie strony.** Po utracie połączenia zostaw obie aplikacje otwarte. Zeskanuj aktualny QR na tym samym komputerze i wybierz „Wznów wysyłkę” lub „Wznów odbiór” na telefonie. Lumo odczytuje zapisany fragment lokalnie, przesyła tylko dalsze bajty, a na końcu sprawdza cały plik.
@@ -51,7 +66,7 @@ Domyślnie tworzony jest lokalny klucz testowy. Do wydania ze stałym podpisem p
 bash tests/check.sh
 ```
 
-Zestaw wymaga Linuksa, Cargo i JDK 21. Uruchamia testy Rusta i serwer testowy na 127.0.0.1, a następnie łączy się tym samym klientem Link.java, który trafia do APK. Sprawdza oba kierunki, błędny certyfikat i token, ponowne użycie tokenu, drugiego klienta, pusty plik, kolizje, nazwy Unicode, przerwanie i wznowienie w obu kierunkach, niezgodny fragment i inny identyfikator transferu oraz plik 256 MiB przy stercie JVM ograniczonej do 24 MiB. Test strumieniowy potrzebuje około 768 MiB miejsca.
+Zestaw wymaga Linuksa, Cargo i JDK 21. Symuluje listy kart z Windows i Linuksa, w tym PC z samym Ethernetem, z dwiema kartami, z nieaktywnym kablem i z opóźnionym przydziałem adresu. Weryfikuje też rozpoznanie błędnego kodu oraz możliwość ponowienia połączenia po odmowie TCP. Uruchamia testy Rusta i serwer testowy na 127.0.0.1, a następnie łączy się tym samym klientem Link.java, który trafia do APK. Sprawdza oba kierunki, błędny certyfikat i token, ponowne użycie tokenu, drugiego klienta, pusty plik, kolizje, nazwy Unicode, przerwanie i wznowienie w obu kierunkach, niezgodny fragment i inny identyfikator transferu oraz plik 256 MiB przy stercie JVM ograniczonej do 24 MiB. Test strumieniowy potrzebuje około 768 MiB miejsca.
 
 Dodatkowy test ekranu ScreenPair.java można uruchomić przy otwartym oknie PC z opcją --loopback i jednym testowym plikiem w kolejce. Wymaga JDK, ZXing i zrzutu aktualnego okna z kodem QR. Odczytuje kod, porównuje zawartość pobranego pliku i odsyła kopię do folderu odbiorczego PC pod nazwą Odebrano.bin. W tym trybie prawdziwy telefon nie połączy się z komputerem.
 
@@ -63,7 +78,7 @@ java -cp target/qrtest:android/build/zxing-core.jar dev.lumo.ScreenPair okno.png
 
 ## Stan wersji testowej
 
-Sprawdzono okno na Linuksie pod X11 w maszynie wirtualnej, także po zmniejszeniu, odczyt QR ze zrzutu działającej aplikacji i transfery lokalne między Rustem i Javą. Skompilowano wersję Windows x64 i sprawdzono format PE oraz zależności. Zbudowano APK i zweryfikowano manifest i podpis. Nie uruchomiono tej wersji w natywnym Windows ani na urządzeniu z Androidem. Rzeczywisty aparat, systemowe udostępnianie, MediaStore, połączenie Wi-Fi i tethering USB wymagają sprawdzenia na urządzeniach.
+Sprawdzono okno na Linuksie pod X11 w maszynie wirtualnej, także po zmniejszeniu, odczyt QR ze zrzutu działającej aplikacji i transfery lokalne między Rustem i Javą. Skompilowano wersję Windows x64 i sprawdzono format PE oraz zależności. Zbudowano APK i zweryfikowano manifest i podpis. Nie uruchomiono tej wersji w natywnym Windows ani na urządzeniu z Androidem. Rzeczywisty aparat, systemowe udostępnianie, MediaStore, połączenie Wi-Fi z PC na kablu Ethernet i tethering USB wymagają sprawdzenia na urządzeniach.
 
 Jeden telefon na sesję. Kolejka PC mieści 100 plików, każdy do 64 GiB. Foldery wymagają miejsca na lokalny ZIP. Limit archiwum wynosi 50 000 elementów oraz 64 poziomy podfolderów. Desktop odrzuca dowiązania i pliki specjalne. Android przegląda wyłącznie drzewo wskazane przez systemowy selektor. Transfery telefonu są przeznaczone do pracy z otwartą aplikacją. Kod QR jest poświadczeniem, więc korzystaj z własnego komputera i zaufanej sieci. Program nie przesyła plików przez serwer w internecie. Dokument wybrany z dostawcy chmurowego może wymagać wcześniejszego pobrania przez tego dostawcę.
 

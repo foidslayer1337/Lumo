@@ -1,6 +1,7 @@
 package dev.lumo;
 
 import java.io.*;
+import java.net.*;
 import java.nio.file.*;
 import java.security.*;
 import java.util.*;
@@ -25,6 +26,38 @@ public class Interop {
         PrintWriter commands = new PrintWriter(p.getOutputStream(), true)) {
       String ticket = lines.readLine();
       String[] fields = Link.parse(ticket);
+      String[] wired = fields.clone();
+      wired[1] = "192.168.1.6";
+      check(Link.parse(String.join("|", wired))[1].equals(wired[1]));
+      wired[1] = "203.0.113.1";
+      try {
+        Link.parse(String.join("|", wired));
+        throw new AssertionError("Non-local address accepted");
+      } catch (IOException expected) {
+      }
+      try (Link invalid = new Link()) {
+        try {
+          invalid.open("invalid", "test");
+          throw new AssertionError();
+        } catch (IOException expected) {
+          check(!invalid.canRetry() && invalid.connectionProblem().contains("kod Lumo"));
+        }
+      }
+      // Reserve a local port without listening for TCP connections.
+      try (Socket reserved = new Socket(Proxy.NO_PROXY); Link unreachable = new Link()) {
+        reserved.bind(new InetSocketAddress("127.0.0.1", 0));
+        String[] refused = fields.clone();
+        refused[2] = Integer.toString(reserved.getLocalPort());
+        try {
+          unreachable.open(String.join("|", refused), "test");
+          throw new AssertionError("Unexpected connection");
+        } catch (ConnectException expected) {
+          check(unreachable.canRetry());
+          check(unreachable.connectionProblem().contains(refused[1]));
+          check(!unreachable.connectionProblem().contains(refused[4]));
+        }
+      }
+      System.out.println("OK: LAN address, invalid tickets and connection retry");
       for (int n : new int[] {3, 4}) {
         String[] broken = fields.clone();
         broken[n] = "Z".repeat(broken[n].length());
@@ -33,6 +66,7 @@ public class Interop {
             link.open(String.join("|", broken), "bad");
             throw new AssertionError();
           } catch (IOException expected) {
+            check(!link.canRetry());
             System.out.println("Rejected bad field " + n);
           }
         }

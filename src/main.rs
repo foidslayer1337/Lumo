@@ -1,11 +1,13 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 
+mod network;
+
 use eframe::egui::{self, *};
 use lumo::{Hub, State};
 use qrcode::{Color, QrCode};
 use std::{
     io::Cursor,
-    net::{IpAddr, Ipv4Addr},
+    net::Ipv4Addr,
     path::PathBuf,
     sync::{mpsc, Arc},
     thread,
@@ -199,49 +201,6 @@ fn bytes(n: u64) -> String {
     }
     String::new()
 }
-fn adapters(local: bool) -> Vec<(Ipv4Addr, String)> {
-    if local {
-        return vec![(Ipv4Addr::LOCALHOST, "Test lokalny".into())];
-    }
-    let mut result = Vec::new();
-    for adapter in if_addrs::get_if_addrs().unwrap_or_default() {
-        if let IpAddr::V4(ip) = adapter.ip() {
-            if (ip.is_private() || ip.is_link_local()) && !result.iter().any(|(a, _)| *a == ip) {
-                result.push((ip, adapter.name));
-            }
-        }
-    }
-    result.sort_by_key(|(ip, name)| {
-        let s = name.to_lowercase();
-        let virtual_net = [
-            "docker",
-            "veth",
-            "virbr",
-            "vbox",
-            "vethernet",
-            "vpn",
-            "vmnet",
-            "tailscale",
-            "br-",
-            "tun",
-            "wg",
-        ]
-        .iter()
-        .any(|prefix| s.contains(prefix));
-        let wifi = ["wi-fi", "wifi", "wlan", "wlp"]
-            .iter()
-            .any(|prefix| s.contains(prefix));
-        (virtual_net, ip.is_link_local(), !wifi)
-    });
-    result
-}
-fn likely_usb(name: &str) -> bool {
-    let name = name.to_lowercase();
-    ["usb", "rndis", "enx", "tether"]
-        .iter()
-        .any(|s| name.contains(s))
-}
-
 enum Picked {
     Files(Vec<PathBuf>),
     Folder(Option<PathBuf>),
@@ -249,7 +208,8 @@ enum Picked {
 struct Desktop {
     hub: Option<Hub>,
     offline: State,
-    networks: Vec<(Ipv4Addr, String)>,
+    networks: Vec<network::Adapter>,
+    pinned: bool,
     local: bool,
     usb: bool,
     ticket: String,
@@ -306,6 +266,7 @@ impl Desktop {
             hub: None,
             offline: State::new(folder),
             networks: vec![],
+            pinned: false,
             local,
             usb: false,
             ticket: String::new(),
@@ -341,6 +302,9 @@ impl Desktop {
     }
     fn switch(&mut self, ip: Option<Ipv4Addr>) {
         self.menu = false;
+        if self.hub.as_ref().map(|h| *h.addr.ip()) == ip {
+            return;
+        }
         if let Some(h) = self.hub.take() {
             let mut s = h.state.lock().unwrap();
             if s.peer.is_some() {
@@ -366,31 +330,28 @@ impl Desktop {
             }
         }
     }
-    fn refresh(&mut self, select: bool) {
+    fn refresh(&mut self, reset: bool) {
         self.last_refresh = Instant::now();
-        let old = self.networks.clone();
-        let current = self.hub.as_ref().map(|h| *h.addr.ip());
-        self.networks = adapters(self.local);
-        let new = self
-            .networks
-            .iter()
-            .find(|(ip, _)| !old.iter().any(|(a, _)| ip == a));
-        let usb = self.networks.iter().find(|(_, s)| likely_usb(s));
-        let preferred = if self.usb {
-            new.or(usb)
-        } else {
-            self.networks.iter().find(|(_, s)| !likely_usb(s))
-        };
-        let candidate = if self.usb && !self.local {
-            preferred.map(|n| n.0)
-        } else {
-            preferred.or(self.networks.first()).map(|n| n.0)
-        };
-        let use_new = self.usb && new.is_some();
-        if select || use_new || !self.networks.iter().any(|(ip, _)| Some(*ip) == current) {
-            if candidate != current {
-                self.switch(candidate);
+        let Ok(next) = network::adapters(self.local) else {
+            if reset {
+                self.info("Nie udało się odczytać kart sieciowych.");
             }
+            return;
+        };
+        let current = self.hub.as_ref().map(|h| *h.addr.ip());
+        if reset || !next.iter().any(|a| Some(a.ip) == current) {
+            self.pinned = false;
+        }
+        let candidate = network::select(
+            &next,
+            &self.networks,
+            if reset { None } else { current },
+            self.pinned,
+            self.usb && !self.local,
+        );
+        self.networks = next;
+        if candidate != current {
+            self.switch(candidate);
         }
     }
     fn pick(&mut self, folder: bool, archive: bool) {
@@ -510,6 +471,7 @@ impl Desktop {
         let cx = r.center().x;
         panel(&p, r);
         if let Some(peer) = &s.peer {
+            self.pinned = true;
             mid(
                 &p,
                 pos2(cx, y + 39.),
@@ -590,13 +552,18 @@ impl Desktop {
             }
             return;
         }
-        let w = (r.width() - 52.) / 2.;
+        let w = r.width() - 52.;
+        let lan = w * 0.65;
         p.rect_filled(rect(x + 21., y + 21., r.width() - 42., 47.), 13, BG);
-        for (index, title) in ["Wi-Fi", "USB"].iter().enumerate() {
+        for (index, title) in ["Wi-Fi / Ethernet", "USB"].iter().enumerate() {
             let on = (index == 1) == self.usb;
             let response = button(
                 ui,
-                rect(x + 26. + index as f32 * w, y + 26., w, 37.),
+                if index == 0 {
+                    rect(x + 26., y + 26., lan, 37.)
+                } else {
+                    rect(x + 26. + lan, y + 26., w - lan, 37.)
+                },
                 title,
                 title,
                 if on { SOFT } else { Color32::TRANSPARENT },
@@ -609,7 +576,12 @@ impl Desktop {
                 self.menu = false;
             }
         }
-        mid(&p, pos2(cx, y + 106.), "Połącz telefon", 22., TXT, true);
+        let heading = if self.qr.is_some() {
+            "Zeskanuj kod telefonem"
+        } else {
+            "Połącz telefon"
+        };
+        mid(&p, pos2(cx, y + 106.), heading, 20., TXT, true);
         let (one, two) = if self.usb {
             (
                 "Włącz tethering USB na telefonie.",
@@ -617,8 +589,8 @@ impl Desktop {
             )
         } else {
             (
-                "Połącz urządzenia z tą samą siecią.",
-                "Zeskanuj kod w Lumo na telefonie.",
+                "PC przez Ethernet lub Wi-Fi.",
+                "Telefon przez Wi-Fi tego samego routera.",
             )
         };
         mid(&p, pos2(cx, y + 140.), one, 14., DIM, false);
@@ -647,6 +619,8 @@ impl Desktop {
                 center + vec2(0., 44.),
                 if self.usb {
                     "Wybierz połączenie USB"
+                } else if !self.networks.is_empty() {
+                    "Wybierz kartę sieciową"
                 } else {
                     "Brak adresu lokalnego"
                 },
@@ -659,8 +633,10 @@ impl Desktop {
                 center + vec2(0., 70.),
                 if self.usb {
                     "Czekam na nowy adres IP…"
+                } else if !self.networks.is_empty() {
+                    "Sprawdź listę adresów poniżej."
                 } else {
-                    "Sprawdź połączenie z siecią."
+                    "Sprawdź kabel Ethernet lub Wi-Fi."
                 },
                 14.,
                 DIM,
@@ -673,13 +649,11 @@ impl Desktop {
             .hub
             .as_ref()
             .map(|h| {
-                let name = self
-                    .networks
+                self.networks
                     .iter()
-                    .find(|a| a.0 == *h.addr.ip())
-                    .map(|a| a.1.as_str())
-                    .unwrap_or("LAN");
-                format!("{}   ·   {}", h.addr.ip(), name)
+                    .find(|a| a.ip == *h.addr.ip())
+                    .map(network::Adapter::label)
+                    .unwrap_or_else(|| h.addr.ip().to_string())
             })
             .unwrap_or_else(|| {
                 if self.networks.is_empty() {
@@ -724,7 +698,7 @@ impl Desktop {
                     .rect(bounds, 11, SOFT, Stroke::new(1., DIM), StrokeKind::Inside);
                 ScrollArea::vertical().max_height(size.y).show(u, |u| {
                     u.set_width(size.x - 4.);
-                    for (ip, name) in rows {
+                    for adapter in rows {
                         let (rr, hit) =
                             u.allocate_exact_size(vec2(size.x - 6., 40.), Sense::click());
                         let hit = hit.on_hover_cursor(CursorIcon::PointingHand);
@@ -735,16 +709,17 @@ impl Desktop {
                             u.painter(),
                             rr.left_center() + vec2(14., 0.),
                             rr.width() - 20.,
-                            &format!("{ip}  ·  {name}"),
+                            &adapter.label(),
                             13.5,
                             TXT,
                             false,
                         );
                         if hit.clicked() {
-                            self.switch(Some(ip));
+                            self.switch(Some(adapter.ip));
+                            self.pinned = true;
                         }
                     }
-                    if u.add_sized([size.x - 8., 40.], Button::new("Odśwież sieci"))
+                    if u.add_sized([size.x - 8., 40.], Button::new("Wybierz automatycznie"))
                         .clicked()
                     {
                         self.refresh(true);
@@ -1062,6 +1037,8 @@ impl eframe::App for Desktop {
                 } else {
                     if self.usb {
                         "Brak USB"
+                    } else if !self.networks.is_empty() {
+                        "Wybierz IP"
                     } else {
                         "Brak sieci"
                     }

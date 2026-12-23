@@ -101,6 +101,28 @@ public final class Link implements Closeable {
     return InetAddress.getByAddress(bytes);
   }
 
+  // Once TCP connects the server may have consumed the single-use token.
+  // Never suggest reusing that code after TLS or authorization fails.
+  boolean canRetry() {
+    return address != null && !raw.isConnected();
+  }
+
+  String connectionProblem() {
+    if (address == null) return "To nie jest poprawny kod Lumo. Zeskanuj kod z okna na komputerze.";
+    if (!canRetry())
+      return "Komputer odpowiedział, ale nie udało się potwierdzić sesji. Zeskanuj aktualny kod QR"
+                 + " z własnego komputera.";
+    if (address.startsWith("169.254."))
+      return "Adres "
+          + address
+          + " jest adresem lokalnym łącza. Sprawdź kabel lub Wi-Fi na PC, wybierz adres"
+          + " przydzielony przez router i zeskanuj nowy kod.";
+    return "Komputer "
+        + address
+        + " nie odpowiada. Sprawdź, czy telefon korzysta z Wi-Fi tego samego routera poza siecią"
+        + " gościnną. Na PC sprawdź wybraną kartę i zaporę.";
+  }
+
   void open(String ticket, String model) throws IOException, GeneralSecurityException {
     String[] parts = parse(ticket);
     address = parts[1];
