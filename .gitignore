@@ -1,0 +1,8 @@
+/target/
+/android/build/
+*.jks
+*.p12
+*.keystore
+*.idsig
+.idea/
+.DS_Store
